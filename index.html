@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>შენი სახლი</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="შენი სახლი">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EF; --surface:#FFFFFF; --paper2:#ECE8E0; --ink:#1D232B; --ink2:#3F4753; --muted:#5F6672;
+  --line:#E2DDD3; --line2:#CFC8BB; --accent:#1F3A5F; --accent2:#18304F; --accent-soft:#EAEFF5; --gold:#977849; --gold-soft:#F3EEE4;
+  --ok:#3E6A4C; --ok-soft:#E8F0EA; --warn:#9A5A2B; --warn-soft:#F8EEE6; --bad:#8C3A3A; --bad-soft:#F6E7E5;
+  --serif:'Noto Serif Georgian',Georgia,serif; --sans:'Noto Sans Georgian',system-ui,sans-serif;
+  --r:2px; --tabbar:62px; --safe:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+button{font-family:inherit;font-size:inherit;color:inherit}
+img{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+svg{flex:none}
+.ic{width:20px;height:20px}
+
+/* ---------- header ---------- */
+.hdr{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hrow{display:flex;align-items:center;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;text-align:left;min-height:46px;color:inherit}
+.portrait{width:54px;height:54px;border-radius:var(--r);border:1px solid var(--line2);object-fit:cover;background:var(--paper2);flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.15;white-space:nowrap}
+.bn{font-family:var(--serif);font-size:1.3rem;font-weight:600}
+.bp{font-size:.76rem;color:var(--ink2);font-weight:500;margin-top:4px}
+.bs{font-size:.64rem;color:var(--gold);font-weight:500;margin-top:2px;letter-spacing:.02em}
+.tabs{display:flex;gap:2px;align-self:stretch}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:0 12px;cursor:pointer;color:var(--muted);font-weight:500;font-size:.94rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.cnt{min-width:22px;height:22px;padding:0 6px;border-radius:var(--r);background:var(--bad);color:#fff;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.cnt:empty{display:none}
+.hright{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}
+.hdate{text-align:right;line-height:1.3;white-space:nowrap}
+.hdate b{display:block;color:var(--ink);font-weight:500;font-size:.92rem}
+.hov{display:none}
+.refresh{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;min-width:46px;padding:0 12px;background:none;border:1px solid var(--line);border-radius:var(--r);cursor:pointer;color:var(--ink2);font-size:.85rem;white-space:nowrap}
+.refresh:hover{border-color:var(--line2)}
+.refresh .rdate{display:none}
+.refresh.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tabbar{display:none}
+
+main{padding:36px 0 96px}
+
+/* ---------- type ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+.sec-h{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.sec-h h2{font-size:1.2rem;line-height:1.3}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:26px;padding:0 8px;border:1px solid var(--line2);border-radius:var(--r);font-size:.8rem;color:var(--ink2);font-family:var(--sans);font-weight:500;background:var(--surface)}
+.sec-h .more{margin-left:auto}
+.block{margin-bottom:44px}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);padding:22px 20px;background:var(--surface);border:1px dashed var(--line2);border-radius:var(--r)}
+.page-h{font-size:1.6rem;margin-bottom:22px}
+.lead{margin:-10px 0 22px;font-size:.94rem;color:var(--muted)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 18px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:var(--r);cursor:pointer;text-decoration:none;font-weight:500;font-size:.94rem;white-space:nowrap;line-height:1.2}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent2)}
+.btn.big{min-height:56px;font-size:1rem}
+.btn.wide{width:100%}
+.btn .ph-num{font-weight:400;opacity:.85;font-variant-numeric:tabular-nums}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn[disabled]:hover{border-color:var(--line2)}
+.btn .cl2{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-align:left}
+.btn .cl2 span{font-weight:400;opacity:.85;font-size:.9rem;font-variant-numeric:tabular-nums}
+.link{background:none;border:0;padding:0 4px;min-height:46px;color:var(--accent);cursor:pointer;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:var(--r);border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;flex:none}
+.icon-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tlink{display:inline-flex;align-items:center;min-height:46px;font-weight:500}
+
+/* ---------- flags & chips ---------- */
+.flag{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:600;line-height:1.2;padding:5px 10px;border-radius:var(--r);white-space:nowrap}
+.flag.over{background:var(--bad);color:#fff}
+.flag.today{background:var(--accent-soft);color:var(--accent)}
+.flag.today:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.flag.new{background:var(--gold-soft);color:#6E5530}
+.flag.later{padding:0;color:var(--muted);font-weight:500;white-space:normal}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:500;color:var(--muted);white-space:nowrap}
+.st:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.აქტიური{color:var(--ok)} .st.დაჯავშნილი{color:var(--warn)} .st.მოხსნილი,.st.დაკარგული{color:var(--bad)}
+.chk{display:inline-block;font-size:.85rem;color:#7A4A22;background:var(--warn-soft);padding:3px 9px;border-radius:var(--r);margin:4px 6px 0 0;line-height:1.35}
+.rq{display:inline-block;font-size:.85rem;padding:3px 9px;border-radius:var(--r);margin:6px 6px 0 0;line-height:1.35}
+.rq b{font-weight:600}
+.rq.must{background:var(--ok-soft);color:#2F5239}
+.rq.never{background:var(--bad-soft);color:var(--bad)}
+.vch{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:3px 9px;border-radius:var(--r);line-height:1.35;font-weight:500}
+.vch.ok{background:var(--ok-soft);color:#2F5239;font-weight:600}
+.vch.ok svg{width:16px;height:16px}
+.vch.warn{background:var(--warn-soft);color:#7A4A22}
+.vch.state{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- home ---------- */
+.home{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:start}
+.hello{margin-bottom:24px}
+.hello h1{font-size:2rem;line-height:1.25;margin:0 0 8px}
+.hello h1 b{color:var(--accent)}
+.hello .sub{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--ink2);font-size:.94rem}
+.hello .sub span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.dot.over{background:var(--bad)} .dot.today{background:var(--accent)} .dot.new{background:var(--gold)} .dot.done{background:var(--ok)}
+.prog{height:4px;background:var(--paper2);margin-top:14px;position:relative}
+.prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
+
+.call{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line2);border-radius:var(--r);padding:18px 20px 20px;margin-bottom:14px}
+.call.k-over{border-left-color:var(--bad)} .call.k-today{border-left-color:var(--accent)} .call.k-new{border-left-color:var(--gold)}
+.call-top{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.call-top .last{color:var(--muted);font-size:.88rem}
+.call-name{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:6px 0 0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.3;min-height:46px}
+.call-name svg{color:var(--muted);width:18px;height:18px}
+.call-wants{color:var(--ink2);font-size:.97rem}
+.call-req{margin-top:2px}
+.offer{margin-top:14px;border-top:1px solid var(--line)}
+.offer-h{font-size:.85rem;color:var(--muted);font-weight:500;padding:12px 0 4px}
+.offer-none{font-size:.9rem;color:var(--muted);padding:12px 0 0}
+.mini{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 0;cursor:pointer;text-align:left;min-height:64px}
+.mini:last-child{border-bottom:0}
+.mini .th{width:72px;height:54px;object-fit:cover;background:var(--paper2);flex:none;border-radius:var(--r)}
+.mini .nopic.th svg{width:24px;height:24px}
+.mini .tx{flex:1;min-width:0}
+.mini .t{font-weight:500;font-size:.97rem;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mini .s{color:var(--ink2);font-size:.88rem;margin-top:2px}
+.mini .s b{font-family:var(--serif);font-weight:600;color:var(--ink);font-size:.97rem;white-space:nowrap}
+.mini .chev{color:var(--line2);width:18px;height:18px}
+.call-btns{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:16px}
+.done-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.94rem;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;min-height:52px;align-items:center}
+.done-row:last-child{border-bottom:0}
+.done-row .r{color:var(--muted);font-size:.88rem;text-align:right}
+.done-row b{font-weight:500}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:4px 18px}
+.panel .mini{padding:12px 0}
+.panel .fit,.fit{font-size:.85rem;color:var(--ok);margin-top:3px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:36px}
+.stat{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:72px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);cursor:pointer;font-size:.84rem;color:var(--ink2);text-align:left;line-height:1.25}
+.stat b{font-family:var(--serif);font-size:1.5rem;color:var(--ink);font-weight:600;line-height:1.1}
+.stat:hover{border-color:var(--line2)}
+.todo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left;font-size:.92rem;min-height:52px}
+.todo:last-of-type{border-bottom:0}
+.todo .why{color:var(--warn);font-size:.85rem}
+
+/* ---------- listings ---------- */
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;height:52px;padding:0 16px 0 46px;font-family:inherit;font-size:1rem;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);-webkit-appearance:none;appearance:none}
+.search input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.tools{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.tools .search{flex:1;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:10px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:46px;padding:0 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);cursor:pointer;font-size:.92rem;color:var(--ink2);white-space:nowrap}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fbtn{display:none}
+.fpanel{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fpanel label,.fsheet label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--muted);flex:1 1 160px}
+select{height:48px;padding:0 12px;font-family:inherit;font-size:.94rem;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink)}
+.fsheet{display:grid;gap:12px;margin-top:16px}
+.fsheet select{height:52px;width:100%;font-size:1rem}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;margin-top:20px}
+.summary{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;color:var(--ink2);font-size:.92rem;margin:6px 0 16px;min-height:46px}
+.summary b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);cursor:pointer;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s;text-align:left}
+.card:hover{border-color:var(--line2)}
+.ph{position:relative;aspect-ratio:3/2;background:var(--paper2);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.nopic{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#A79F90;background:var(--paper2);width:100%;height:100%;font-size:.85rem}
+.nopic svg{width:34px;height:34px}
+.badge-ex{position:absolute;left:0;top:14px;background:var(--gold);color:#fff;font-size:.78rem;font-weight:500;padding:4px 10px}
+.ph .stc{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.94);padding:4px 10px;border-radius:var(--r)}
+.ph .phn{position:absolute;right:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(29,35,43,.72);color:#fff;font-size:.8rem;padding:3px 9px;border-radius:var(--r);font-variant-numeric:tabular-nums}
+.ph .phn svg{width:16px;height:16px}
+.card .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.price{font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.25}
+.price small{font-family:var(--sans);font-size:.82rem;color:var(--muted);font-weight:400;margin-left:8px}
+.card h3{font-family:var(--sans);font-size:1rem;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.place{color:var(--ink2);font-size:.92rem}
+.util{color:var(--ink2);font-size:.88rem}
+.facts{display:flex;align-items:baseline;gap:4px 12px;color:var(--ink2);font-size:.88rem;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.facts .fx{flex:1;min-width:0;display:flex;flex-wrap:wrap}
+.facts .fx span{white-space:nowrap}
+.facts .fx span:not(:last-child):after{content:"·";margin:0 8px;color:var(--line2)}
+.facts .code{color:var(--muted);white-space:nowrap}
+.fits{font-size:.85rem;color:var(--ok);font-weight:500;margin-top:6px}
+.more-btn{display:block;margin:28px auto 0}
+
+/* ---------- buyers ---------- */
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.brow{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+.brow:first-child{border-top:0}
+.brow-main{flex:1;min-width:0;min-height:46px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.brow .nm{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.brow .nm b{font-size:1.05rem;font-weight:600}
+.brow .w{color:var(--ink2);font-size:.92rem;margin-top:3px}
+.brow .i{color:var(--muted);font-size:.86rem;margin-top:3px}
+.brow .i .fitn{color:var(--ok);font-weight:500}
+
+/* ---------- matches ---------- */
+.mpage{max-width:900px}
+.mg{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:18px}
+.mg-h{display:flex;align-items:flex-start;gap:14px;padding:16px 20px 14px;border-bottom:1px solid var(--line)}
+.mg-who{flex:1;min-width:0;min-height:46px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.mg-name{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.25rem;font-weight:600;line-height:1.3}
+.mg-name svg{color:var(--muted);width:18px;height:18px}
+.mg-w{display:block;color:var(--ink2);font-size:.92rem;margin-top:2px}
+.mg-pad{padding:0 20px 12px}
+.mg-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.mg-meta .last{color:var(--muted);font-size:.86rem}
+.mrow{display:flex;gap:14px;align-items:flex-start;width:100%;padding:14px 20px;background:none;border:0;border-top:1px solid var(--line);cursor:pointer;text-align:left;min-height:78px}
+.mrow:first-of-type{border-top:0}
+.mrow:hover{background:#FCFBF8}
+.mrow .th{width:104px;height:78px;object-fit:cover;background:var(--paper2);flex:none;border-radius:var(--r)}
+.mrow .nopic.th svg{width:26px;height:26px}
+.mrow .mt{flex:1;min-width:0;display:block}
+.mrow .t{display:block;font-weight:500;font-size:1rem;line-height:1.35}
+.mrow .s{display:block;font-size:.88rem;color:var(--ink2);margin-top:2px}
+.mrow .s b{font-family:var(--serif);font-weight:600;color:var(--ink);white-space:nowrap}
+.mrow .chips2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+/* ---------- overlay / detail ---------- */
+.ov{position:fixed;inset:0;background:var(--bg);z-index:50;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.ov.show{display:block}
+.ov-bar{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);z-index:5}
+.ov-bar .wrap{display:flex;align-items:center;height:64px;gap:14px}
+.ov-bar .t{font-size:.88rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.ov .content{padding-top:28px;padding-bottom:96px}
+.dt{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-areas:"gal side" "main side";gap:28px 44px;align-items:start}
+.dt-gal{grid-area:gal;min-width:0}
+.dt-main{grid-area:main;min-width:0}
+.dt-side{grid-area:side;min-width:0;position:sticky;top:88px}
+.dt.buyer{grid-template-areas:"side main";grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.dt-main>.dsec.first{margin-top:0}
+.eyebrow{display:flex;align-items:center;gap:8px 14px;color:var(--muted);font-size:.88rem;flex-wrap:wrap}
+.d-title{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.3;margin:8px 0 6px}
+.d-price{font-family:var(--serif);font-size:2.1rem;font-weight:600;line-height:1.15;margin-top:16px}
+.d-price small{font-family:var(--sans);font-size:.92rem;color:var(--muted);font-weight:400;margin-left:10px}
+.d-int{color:var(--muted);font-size:.88rem;margin-top:4px}
+.keyfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0}
+.keyfacts div{padding:12px 12px 12px 0;min-width:0}
+.keyfacts div+div{padding-left:14px;border-left:1px solid var(--line)}
+.keyfacts b{display:block;font-weight:600;font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+.keyfacts span{font-size:.8rem;color:var(--muted)}
+.dock{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.dock .btn{min-width:0;padding:0 12px}
+.dock.one{grid-template-columns:minmax(0,1fr)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:18px}
+.box h3{font-size:1.02rem;margin-bottom:8px}
+.box .who{font-size:1.02rem;font-weight:500;margin-bottom:12px}
+.box .btn{justify-content:flex-start;min-height:60px}
+.cpy{margin-top:12px}
+.pubnote{font-size:.86rem;color:#7A4A22;background:var(--warn-soft);padding:8px 12px;margin-top:8px;border-radius:var(--r);line-height:1.4}
+.gal{position:relative;background:var(--paper2);border:1px solid var(--line)}
+.gal-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:4/3}
+.gal-strip::-webkit-scrollbar{display:none}
+.gal-strip img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in}
+.gal .nopic{aspect-ratio:16/9;height:auto}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;background:rgba(255,255,255,.94);cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.gal-nav.l{left:12px}.gal-nav.r{right:12px}
+.gal-count{position:absolute;bottom:12px;right:12px;background:rgba(29,35,43,.72);color:#fff;font-size:.82rem;padding:3px 10px;border-radius:var(--r);font-variant-numeric:tabular-nums}
+.gal-full{position:absolute;bottom:8px;left:8px;display:inline-flex;align-items:center;gap:8px;background:rgba(29,35,43,.72);color:#fff;font-size:.85rem;padding:0 14px;border-radius:var(--r);border:0;cursor:pointer;min-height:46px}
+.gal-full svg{width:18px;height:18px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;max-width:100%}
+.thumbs button{flex:0 0 84px;height:63px;padding:0;border:2px solid transparent;background:var(--paper2);cursor:pointer}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{border-color:var(--accent)}
+dl.kv{display:grid;grid-template-columns:minmax(120px,auto) 1fr;margin:0;border-top:1px solid var(--line)}
+dl.kv dt,dl.kv dd{padding:11px 0;border-bottom:1px solid var(--line);margin:0;min-width:0;overflow-wrap:anywhere}
+dl.kv dt{color:var(--muted);font-size:.88rem;padding-right:20px}
+dl.kv dd{font-size:.97rem}
+dl.kv dd.tl{padding:0}
+.dsec{margin-top:34px}
+.dsec>h2{font-size:1.15rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.desc{white-space:pre-line;color:var(--ink2);font-size:1rem;line-height:1.65;overflow-wrap:anywhere}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:var(--surface);padding:0 16px;min-height:46px;cursor:pointer;color:var(--ink2);font-size:.88rem}
+.seg button.on{background:var(--accent);color:#fff}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.note-c{display:block;font-size:.9rem;color:var(--ink2);background:var(--accent-soft);padding:8px 12px;margin-top:6px;border-radius:var(--r)}
+.match-buyer{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.match-buyer:last-child{border-bottom:0}
+.match-buyer .brow-main b{font-weight:600;font-size:1rem}
+.offer-item{border-bottom:1px solid var(--line);padding-bottom:10px}
+.offer-item:last-child{border-bottom:0}
+.offer-item .mini{border-bottom:0}
+.offer-item .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-left:86px}
+.offer-item .acts .muted{font-size:.86rem}
+.req{display:grid;gap:8px}
+.req div{padding:10px 14px;border-radius:var(--r);font-size:.95rem}
+.req .must{background:var(--ok-soft)} .req .never{background:var(--bad-soft)}
+.req b{font-weight:600;margin-right:6px}
+
+/* ---------- modal / sheet ---------- */
+.modal{position:fixed;inset:0;background:rgba(29,35,43,.5);z-index:80;display:none;align-items:flex-end;justify-content:center}
+.modal.show{display:flex}
+.sheet{background:var(--surface);width:100%;max-width:540px;max-height:92vh;overflow-y:auto;padding:22px 22px calc(18px + var(--safe));border-top:3px solid var(--accent)}
+@media(min-width:821px){.modal{align-items:center}}
+.sheet .ey{color:var(--muted);font-size:.85rem}
+.sheet h3{font-size:1.3rem;margin:2px 0 4px;line-height:1.3}
+.sheet .sw{color:var(--ink2);font-size:.92rem}
+.opts{display:grid;gap:10px;margin:18px 0 6px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:64px;padding:10px 16px;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--ink2)}
+.opt .l{font-weight:600;font-size:1.02rem}
+.opt .s{font-size:.86rem;color:var(--muted)}
+.opt[disabled]{opacity:.5;cursor:default}
+.sheet-err{color:var(--bad);background:var(--bad-soft);padding:10px 14px;margin:8px 0;font-size:.92rem;display:none}
+.sheet .cancel{display:block;margin:10px auto 0}
+.copy-text{width:100%;min-height:220px;font-family:var(--sans);font-size:.92rem;line-height:1.5;border:1px solid var(--line2);border-radius:var(--r);padding:12px;background:#FBFAF7;color:var(--ink);resize:vertical}
+.toggles{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:46px;font-size:.94rem;cursor:pointer}
+.toggles input{width:22px;height:22px;accent-color:var(--accent)}
+.sheet-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+.sheet-btns .btn:only-child{grid-column:1/-1}
+
+/* ---------- photo viewer ---------- */
+.viewer{position:fixed;inset:0;background:#0E1114;z-index:95;display:none}
+.viewer.show{display:block}
+.v-strip{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.v-strip::-webkit-scrollbar{display:none}
+.v-strip div{flex:0 0 100%;height:100%;scroll-snap-align:start;display:flex;align-items:center;justify-content:center}
+.v-strip img{max-width:100%;max-height:100%;object-fit:contain}
+.v-close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:56px;height:56px;border:0;border-radius:var(--r);background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.v-count{position:absolute;top:calc(26px + env(safe-area-inset-top,0px));left:18px;color:#fff;font-size:.95rem;font-variant-numeric:tabular-nums}
+.v-nav{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.v-nav.l{left:16px}.v-nav.r{right:16px}
+
+/* ---------- overview ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);margin-bottom:40px}
+.kpi{padding:18px 20px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi .n{font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
+.kpi .l{color:var(--muted);font-size:.86rem;margin-top:8px}
+table.t{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line)}
+table.t th,table.t td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.92rem}
+table.t th{color:var(--muted);font-weight:500;font-size:.82rem}
+table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;background:var(--accent);opacity:.75}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+
+/* ---------- states ---------- */
+.skel{background:var(--paper2);border-radius:var(--r);position:relative;overflow:hidden}
+.skel:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:sh 1.2s infinite}
+@keyframes sh{to{transform:translateX(100%)}}
+.keybox .muted{margin:10px 0 18px}.keyin{width:100%;min-height:50px;padding:0 14px;font:inherit;font-size:1rem;border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);color:var(--ink);margin-bottom:14px}.keybox .btn{width:100%}
+.errbox{max-width:520px;margin:60px auto;text-align:center;background:var(--surface);border:1px solid var(--line);padding:32px 24px}
+.errbox h2{font-size:1.25rem;margin-bottom:8px}
+.errbox .tech{font-size:.8rem;color:var(--muted);margin-top:16px;word-break:break-word}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 18px;font-size:.94rem;z-index:99;display:none;border-radius:var(--r);width:max-content;max-width:calc(100vw - 32px);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.toast.err{background:var(--bad)}
+
+/* ---------- narrower desktops ---------- */
+@media(min-width:821px) and (max-width:1120px){
+  .hrow{gap:18px}
+  .bs,.hdate{display:none}
+  .tabs button{padding:0 9px;font-size:.9rem}
+}
+@media(min-width:821px) and (max-width:960px){.btxt{display:none}}
+
+/* ---------- phone ---------- */
+@media(max-width:820px){
+  html{font-size:17px}
+  .wrap{padding:0 16px}
+  .hrow{height:56px;gap:8px}
+  .portrait{width:40px;height:40px}
+  .brand{gap:9px}
+  .bn{font-size:1rem}
+  .bp{font-size:.7rem;margin-top:3px}
+  .bs,.tabs,.hdate{display:none}
+  .hright{gap:4px}
+  .hov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:0 6px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:var(--ink2);font-size:.66rem;font-weight:500;line-height:1.1}
+  .hov svg{width:20px;height:20px}
+  .hov.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .refresh{border:0;padding:0 4px;gap:6px;color:var(--ink2)}
+  .refresh .rdate{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;font-size:.74rem;color:var(--muted)}
+  .refresh .rdate b{color:var(--ink);font-weight:500;font-size:.8rem}
+  .refresh svg{width:18px;height:18px}
+  main{padding:20px 0 calc(var(--tabbar) + 40px + var(--safe))}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line2);padding-bottom:var(--safe)}
+  .tabbar button{flex:1 1 auto;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:var(--tabbar);padding:0 3px;background:none;border:0;cursor:pointer;color:var(--muted);font-size:.74rem;font-weight:500;white-space:nowrap}
+  .tabbar button svg{width:24px;height:24px}
+  .tabbar button.on{color:var(--accent)}
+  .tabbar button.on:before{content:"";position:absolute;top:-1px;left:18%;right:18%;height:3px;background:var(--accent)}
+  .tabbar .cnt{position:absolute;top:5px;left:calc(50% + 6px);min-width:20px;height:20px;font-size:.68rem}
+  .home{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hello{margin-bottom:18px}
+  .hello h1{font-size:1.5rem}
+  .call{padding:14px 16px 16px}
+  .call-name{font-size:1.25rem}
+  .call-btns{grid-template-columns:minmax(0,1fr)}
+  .block{margin-bottom:36px}
+  .stats{margin:28px 0 36px}
+  .stat{padding:10px 10px;font-size:.78rem}
+  .stat b{font-size:1.35rem}
+  .grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .fbtn{display:inline-flex;padding:0 14px}
+  .fpanel{display:none}
+  .brow{padding:14px 14px}
+  .mg-h{padding:14px 14px 12px}
+  .mg-pad{padding:0 14px 12px}
+  .mrow{padding:12px 14px;gap:12px}
+  .mrow .th{width:84px;height:64px}
+  .ov-bar .wrap{height:56px}
+  .ov .content{padding-top:0;padding-left:0;padding-right:0;padding-bottom:calc(120px + var(--safe))}
+  .dt,.dt.buyer{display:block}
+  .dt-side{position:static;padding:18px 16px 0}
+  .dt-main{padding:0 16px}
+  .dt-main>.dsec.first{margin-top:34px}
+  .gal{border-left:0;border-right:0}
+  .gal-nav,.thumbs{display:none}
+  .d-title{font-size:1.4rem}
+  .d-price{font-size:1.85rem;margin-top:12px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--surface);border-top:1px solid var(--line2);padding:10px 16px calc(10px + var(--safe));margin:0}
+  .dock .btn{min-height:52px;gap:8px;padding:0 10px}
+  .dock .ph-num{display:none}
+  .keyfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .keyfacts div:nth-child(3){grid-column:1/-1;border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .keyfacts b{font-size:.95rem}
+  .offer-item .acts{padding-left:0}
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){border-left:0}
+  .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .v-nav{display:none}
+  .toast{bottom:calc(var(--tabbar) + 16px + var(--safe))}
+  table.t th,table.t td{padding:10px 12px}
+  dl.kv{grid-template-columns:minmax(110px,auto) minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="wrap hrow">
+  <button class="brand" data-act="V:today" aria-label="შენი სახლი — დღეს">
+    <img class="portrait" src="data:image/jpeg;base64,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" alt="ნუგზარ ქავთარაძე" width="56" height="56">
+    <span class="btxt"><span class="bn">შენი სახლი</span><span class="bp">ნუგზარ ქავთარაძე</span><span class="bs">უძრავი ქონების სააგენტო</span></span>
+  </button>
+  <nav class="tabs" id="tabs">
+    <button data-act="V:today" data-v="today" class="on">დღეს<span class="cnt" id="cntTop"></span></button>
+    <button data-act="V:listings" data-v="listings">ობიექტები</button>
+    <button data-act="V:buyers" data-v="buyers">მყიდველები</button>
+    <button data-act="V:matches" data-v="matches">შესაბამისობები</button>
+    <button data-act="V:overview" data-v="overview">მიმოხილვა</button>
+  </nav>
+  <div class="hright">
+    <button class="hov" data-act="V:overview" data-v="overview" id="hov"><span id="icOv"></span>მიმოხილვა</button>
+    <div class="hdate" id="hdate"></div>
+    <button class="refresh" id="refresh" data-act="RF:" title="მონაცემების განახლება" aria-label="განახლება"></button>
+  </div>
+</div></header>
+
+<main><div class="wrap" id="view"></div></main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-act="V:today" data-v="today" class="on"><span id="icToday"></span>დღეს<span class="cnt" id="cntBot"></span></button>
+  <button data-act="V:listings" data-v="listings"><span id="icList"></span>ობიექტები</button>
+  <button data-act="V:buyers" data-v="buyers"><span id="icBuy"></span>მყიდველები</button>
+  <button data-act="V:matches" data-v="matches"><span id="icMatch"></span>შესაბამისობები</button>
+</nav>
+
+<div class="ov" id="ov">
+  <div class="ov-bar"><div class="wrap"><button class="btn" data-act="X:"><span id="icBack"></span>უკან</button>
+    <div class="t" id="ovTitle"></div></div></div>
+  <div class="wrap content" id="ovBody"></div>
+</div>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="viewer" id="viewer"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ---------- server (the Apps Script deployment is the data API; see Code.js doGet/doPost) ----------
+const API = 'https://script.google.com/macros/s/AKfycbx-qmSzvnMwF_kwwHIVS1bo7KuI_AF_ij7_LfQcWJXiE5cwwUU2b8aEufwmOHqwLMS0Og/exec';
+const KEY_STORE = 'shenisakhli.key';
+function keyFrom(s){const m=String(s||'').match(/(?:^|[?&]k=)([a-f0-9]{24})(?![a-f0-9])/i)||String(s||'').trim().match(/^([a-f0-9]{24})$/i);return m?m[1].toLowerCase():''}
+let KEY=(()=>{   // personal key: from the link once, then remembered on this phone (the installed app opens without it)
+  const k=keyFrom(location.search);
+  try{if(k)localStorage.setItem(KEY_STORE,k);else return localStorage.getItem(KEY_STORE)||''}catch(e){}
+  return k;
+})();
+if(location.search||location.hash)history.replaceState(null,'',location.pathname);   // the key never stays in the address bar
+// Same call style the page used inside Apps Script: server().withSuccessHandler(f).withFailureHandler(g).getDashData(KEY)
+function server(){
+  const h={};
+  const call=(url,opt)=>fetch(url,Object.assign({cache:'no-store',redirect:'follow'},opt||{}))
+    .then(r=>r.json()).then(j=>{if(j&&j.ok){h.ok&&h.ok(j.data)}else{h.err&&h.err(new Error((j&&j.error)||'შეცდომა'))}})
+    .catch(e=>{h.err&&h.err(e)});
+  const api={
+    withSuccessHandler(f){h.ok=f;return api},
+    withFailureHandler(f){h.err=f;return api},
+    getDashData(k){call(API+'?api=data&k='+encodeURIComponent(k))},
+    // text/plain keeps it a "simple" request (no CORS preflight, which Apps Script can't answer)
+    logCall(k,code,result){call(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({api:'call',k,code,result})})},
+  };
+  return api;
+}
+// Browser history behind the push/go/setChangeHandler interface the navigation code was written for
+const HIST={
+  push(state,_q,hash){history.pushState(state,'',location.pathname+'#'+hash)},
+  go(n){history.go(n)},
+  setChangeHandler(f){addEventListener('popstate',e=>f({state:e.state}))},
+};
+let D = null, VIEW = 'today', LOADED_AT = 0, LOAD_DAY = '', LOAD_HM = '', CUR = null, ASK = null, PENDING = null, GAL = {ids: [], i: 0}, TODO_ALL = false;
+const F = {q: '', type: '', region: '', status: 'აქტიური', deal: '', sort: 'new', shown: 24};
+const BF = {q: '', status: 'აქტიური'};
+const TYPE_CHIPS = [['', 'ყველა'], ['მიწის ნაკვეთი', 'მიწა'], ['კერძო სახლი', 'სახლი'], ['ბინა', 'ბინა'], ['აგარაკი', 'აგარაკი'], ['კომერციული ფართი', 'კომერციული']];
+const BUYER_CHIPS = [['აქტიური', 'აქტიური'], ['', 'ყველა'], ['შეჩერებული', 'შეჩერებული'], ['შეიძინა', 'შეიძინა'], ['დაკარგული', 'დაკარგული']];
+// Mirrors DASH.CALL_RESULTS in Code.js (keep in sync); used when the server sends plain labels.
+const CALL_DAYS = {'ვესაუბრე': 7, 'არ უპასუხა': 1, 'დაინტერესდა': 2, 'ახლა არ აინტერესებს': 30};
+const PENDING_TTL = 60 * 60e3;   // auto result sheet is offered only within an hour of tapping "call"
+const PATCH = {};   // code -> saved call; re-applied to reloads that started before the save finished
+let MODAL_H = false, SAVING = false;   // sheet has its own history entry / a call result is being saved
+const MONTHS = ['იანვარი','თებერვალი','მარტი','აპრილი','მაისი','ივნისი','ივლისი','აგვისტო','სექტემბერი','ოქტომბერი','ნოემბერი','დეკემბერი'];
+const MON3 = ['იან','თებ','მარ','აპრ','მაი','ივნ','ივლ','აგვ','სექ','ოქტ','ნოე','დეკ'];
+const DAYS = ['კვირა','ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი','პარასკევი','შაბათი'];
+const DAY3 = ['კვ','ორშ','სამ','ოთხ','ხუთ','პარ','შაბ'];
+
+const sv = (d, w) => '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (w || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const IC = {
+  phone: sv('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2),
+  back: sv('<path d="M15 18l-6-6 6-6"/>'), right: sv('<path d="M9 6l6 6-6 6"/>'),
+  refresh: sv('<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>'),
+  copy: sv('<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>'),
+  share: sv('<path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/>'),
+  today: sv('<rect x="3.5" y="5" width="17" height="15.5" rx="1"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8.5 14.5l2.2 2.2 4.3-4.3"/>'),
+  house: sv('<path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>'),
+  people: sv('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15.5 4.9a3.2 3.2 0 010 6.2M17.5 14.3c2 .8 3.5 3 3.5 5.7"/>'),
+  match: sv('<path d="M4 8h12M12 4l4 4-4 4"/><path d="M20 16H8M12 12l-4 4 4 4"/>'),
+  chart: sv('<path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/>'),
+  search: sv('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+  close: sv('<path d="M6 6l12 12M18 6L6 18"/>', 2),
+  filter: sv('<path d="M4 6h16M7 12h10M10 18h4"/>'),
+  map: sv('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),
+  folder: sv('<path d="M3.5 6.5a1 1 0 011-1h5l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1h-15a1 1 0 01-1-1z"/>'),
+  expand: sv('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
+  cam: sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>'),
+};
+
+// ---------- utils ----------
+const $ = id => document.getElementById(id);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function safeUrl(u){u=String(u||'').trim();return /^https?:\/\//i.test(u)?u:''}   // only http(s) in hrefs
+function num(n){return n==null?'':String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function usd(n){return n==null?'—':'$'+num(n)}
+function m2(n){return n==null?'':num(n)+' მ²'}
+function pd(s){const p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function isoOf(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(s,n){const d=pd(s);d.setDate(d.getDate()+n);return isoOf(d)}
+function iso2d(s){if(!s)return'';const p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function shortD(s){if(!s)return'';const d=pd(s);return d.getDate()+' '+MON3[d.getMonth()]}
+function dayD(s){if(!s)return'';const d=pd(s);return DAY3[d.getDay()]+', '+d.getDate()+' '+MON3[d.getMonth()]}
+function daysFrom(s){if(!s||!D)return null;return Math.round((pd(s)-pd(D.today))/864e5)}
+function rel(s){const n=daysFrom(s);if(n===null)return'';if(n===0)return'დღეს';if(n===1)return'ხვალ';if(n===-1)return'გუშინ';return n<0?(-n)+' დღის წინ':n+' დღეში'}
+function firstPhone(p){return String(p||'').split(/[,;\/\n]/)[0]}
+function tel(p){let d=firstPhone(p).replace(/\D/g,'');if(d.length===9)d='995'+d;return d?'tel:+'+d:''}
+function shortPhone(p){const f=firstPhone(p),d=f.replace(/\D/g,'');return d.length>=9?d.slice(-9).replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4'):f}
+function img(id,w){return 'https://drive.google.com/thumbnail?id='+id+'&sz=w'+(w||800)}
+function pic(id,w,cls,label){
+  if(!id)return '<div class="nopic '+(cls||'')+'">'+IC.house+(label?'<span>'+esc(label)+'</span>':'')+'</div>';
+  return '<img class="'+(cls||'')+'" loading="lazy" decoding="async" alt="" data-id="'+esc(id)+'" data-w="'+w+'" src="'+esc(img(id,w))+'">';
+}
+function L(code){return D.listings.find(x=>x.code===code)}
+function B(code){return D.buyers.find(x=>x.code===code)}
+function place(l){return [l.district,l.city,l.region].filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(', ')}
+function isRent(l){return l.deal==='ქირავდება'}
+function priceHtml(l){
+  if(l.price==null)return 'ფასი უცნობია';
+  if(isRent(l))return usd(l.price)+'<small>/ თვე</small>';
+  return usd(l.price)+(l.ppm?'<small>'+usd(l.ppm)+' / მ²</small>':'');
+}
+function priceTxt(l){return l.price==null?'ფასი უცნობია':usd(l.price)+(isRent(l)?' / თვე':'')}
+function shortUtil(u){return String(u||'').split(/,\s*/).filter(Boolean).map(x=>({'ელექტროობა':'დენი','მისასვლელი გზა':'გზა','ბუნებრივი აირი':'გაზი'}[x]||x))}
+function factBits(l){
+  const p=[];
+  if(l.type==='მიწის ნაკვეთი'){
+    if(l.land!=null)p.push(m2(l.land));
+    if(l.landCat)p.push(l.landCat);
+  }else{
+    if(l.type)p.push(l.type);
+    if(l.area!=null)p.push(m2(l.area));
+    if(l.rooms!=null)p.push(l.rooms+' ოთახი');
+    if(l.land!=null)p.push(m2(l.land)+' ეზო');
+  }
+  return p;
+}
+function budget(b){
+  if(b.budgetMin&&b.budgetMax)return usd(b.budgetMin)+' – '+usd(b.budgetMax);
+  if(b.budgetMax)return 'მაქს. '+usd(b.budgetMax);
+  if(b.budgetMin)return 'მინ. '+usd(b.budgetMin);
+  return 'ბიუჯეტი უცნობია';
+}
+function wants(b){return [(b.types||[]).join(', ')||'ნებისმიერი ტიპი', (b.regions||[]).join(', ')||'ნებისმიერი რეგიონი', budget(b)].join('  ·  ')}
+function results(){return (D.callResults||[]).map(r=>typeof r==='string'?{label:r,days:CALL_DAYS[r]}:{label:r.label,days:r.days!=null?r.days:CALL_DAYS[r.label]})}
+function matchesFor(b){return D.matches.filter(m=>m.buyer===b.code&&L(m.listing)).sort((x,y)=>own(x).length-own(y).length||((L(y.listing).added||'')>(L(x.listing).added||'')?1:-1))}
+function matchesOf(l){return D.matches.filter(m=>m.listing===l.code&&B(m.buyer))}
+function own(m){return (m.check||[]).filter(c=>!/^(აუცილებელი|მიუღებელი):/.test(c))}   // listing-specific checks only
+function firstName(n){return String(n||'').trim().split(/\s+/)[0]||''}
+// Georgian "for <name>": vowel-final + სთვის, consonant-final + ისთვის (გიორგისთვის, თამარისთვის).
+function forName(n){const f=firstName(n),c=f.slice(-1);if(!f||!/[ა-ჰ]/.test(c))return 'კლიენტისთვის';return f+(/[აეიოუ]/.test(c)?'სთვის':'ისთვის')}
+const COARSE=()=>{try{return matchMedia('(pointer: coarse)').matches}catch(e){return false}};
+
+// Call urgency: overdue -> due today -> never called -> future -> no date; inactive buyers last.
+function urg(b){
+  if(b.status!=='აქტიური')return [5,0];
+  if(b.next){const n=daysFrom(b.next);if(n<0)return [0,n];if(n===0)return [1,0];return [3,n]}
+  return b.lastContact?[4,0]:[2,0];
+}
+function byUrg(a,b){const x=urg(a),y=urg(b);return x[0]-y[0]||x[1]-y[1]||String(a.name||'').localeCompare(String(b.name||''),'ka')}
+
+let toastT;
+function toast(t,err){const e=$('toast');e.textContent=t;e.className='toast'+(err?' err':'');e.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>e.style.display='none',4500)}
+// Image fallback: drive thumbnail -> lh3 -> hidden. Capturing listener covers every render.
+document.addEventListener('error',e=>{
+  const im=e.target;if(!im||im.tagName!=='IMG'||!im.dataset.id)return;
+  if(!im.dataset.f){im.dataset.f='1';im.src='https://lh3.googleusercontent.com/d/'+im.dataset.id+'=w'+(im.dataset.w||800)}
+  else if(im.dataset.f==='1'){im.dataset.f='2';im.style.visibility='hidden'}
+},true);
+
+// ---------- load ----------
+function skeleton(){
+  const r=h=>'<div class="skel" style="height:'+h+'px;margin-bottom:14px"></div>';
+  return '<div class="home"><div><div class="skel" style="height:40px;width:70%;margin-bottom:26px"></div>'+r(250)+r(250)+'</div><div>'+r(90)+r(90)+r(90)+'</div></div>';
+}
+function load(silent){
+  if(!silent&&!D)$('view').innerHTML=skeleton();
+  $('refresh').classList.add('spin');
+  const started=Date.now();
+  server().withSuccessHandler(d=>{
+    D=d;
+    Object.keys(PATCH).forEach(c=>{const p=PATCH[c],b=B(c);if(p.t<started||!b)delete PATCH[c];else Object.assign(b,p.v)});LOADED_AT=Date.now();LOAD_DAY=isoOf(new Date());
+    const now=new Date();LOAD_HM=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    $('refresh').classList.remove('spin');render();
+    if(CUR&&$('ov').classList.contains('show'))reopen();
+  }).withFailureHandler(e=>{
+    $('refresh').classList.remove('spin');
+    if(e&&/წვდომა არ არის/.test(e.message)){forgetKey();return}
+    if(D){toast('განახლება ვერ მოხერხდა. სცადეთ ცოტა ხანში.',true);return}
+    $('view').innerHTML='<div class="errbox"><h2>მონაცემები ვერ ჩაიტვირთა</h2><div class="muted">შეამოწმეთ ინტერნეტი ან სცადეთ ცოტა ხანში.</div>'+
+      '<button class="btn primary big" style="margin-top:20px" data-act="RF:">თავიდან ცდა</button><div class="tech">'+esc(e&&e.message)+'</div></div>';
+  }).getDashData(KEY);
+}
+function header(){
+  const t=pd(D.today);
+  $('hdate').innerHTML='<b>'+DAYS[t.getDay()]+', '+t.getDate()+' '+MONTHS[t.getMonth()]+'</b>განახლდა '+LOAD_HM;
+  $('refresh').innerHTML='<span class="rdate"><b>'+DAY3[t.getDay()]+'</b>'+t.getDate()+' '+MON3[t.getMonth()]+'</span>'+IC.refresh;
+  const n=queue().due.length;
+  $('cntTop').textContent=n||'';$('cntBot').textContent=n||'';
+}
+function go(v,extra){
+  VIEW=v;
+  document.querySelectorAll('#tabs button,#tabbar button,#hov').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  if($('ov').classList.contains('show'))closeAll(extra);
+  else if(extra){SKIP++;try{HIST.go(-1)}catch(e){SKIP--}}
+  render();window.scrollTo(0,0);
+}
+function render(){
+  if(!D)return;
+  $('view').innerHTML={today:vToday,listings:vListings,buyers:vBuyers,matches:vMatches,overview:vOverview}[VIEW]();
+  header();
+}
+
+// ---------- call queue ----------
+function queue(){
+  const act=D.buyers.filter(b=>b.status==='აქტიური'), due=[];
+  act.slice().sort(byUrg).forEach(b=>{
+    const u=urg(b)[0];
+    if(u<=2)due.push({b,kind:['over','today','new'][u]});      // never called, no date: don't lose them
+  });
+  const done=act.filter(b=>b.lastContact===D.today&&!due.some(d=>d.b===b));
+  return {due,done};
+}
+function flag(b){
+  const n=daysFrom(b.next);
+  if(!b.next)return b.lastContact?'<span class="flag later">შემდეგი ზარი არ არის დაგეგმილი</span>':'<span class="flag new">ახალი · ჯერ არ დარეკილა</span>';
+  if(n<0)return '<span class="flag over">ვადაგადაცილებული '+(-n)+' დღით</span>';
+  if(n===0)return '<span class="flag today">დღეს დასარეკი</span>';
+  return '<span class="flag later">შემდეგი ზარი: '+dayD(b.next)+' · '+rel(b.next)+'</span>';
+}
+function lastLine(b){return b.lastContact?'ბოლო ზარი '+shortD(b.lastContact)+(b.lastResult?' · '+esc(b.lastResult):''):'ჯერ არ დარეკილა'}
+function reqLine(b){
+  const p=[];
+  if(b.must)p.push('<span class="rq must"><b>აუცილებელი:</b> '+esc(b.must)+'</span>');
+  if(b.never)p.push('<span class="rq never"><b>მიუღებელი:</b> '+esc(b.never)+'</span>');
+  return p.length?'<div class="call-req">'+p.join('')+'</div>':'';
+}
+function chkChips(c){return c.length?'<div>'+c.map(x=>'<span class="chk">'+esc(x)+'</span>').join('')+'</div>':''}
+function miniListing(l,extra){
+  return '<button class="mini" data-act="L:'+esc(l.code)+'">'+pic(l.photos[0],240,'th')+
+    '<div class="tx"><div class="t">'+esc(l.title||l.type)+'</div><div class="s"><b>'+priceTxt(l)+'</b>  ·  '+esc(factBits(l)[0]||'')+'  ·  '+esc(l.district||l.city||l.region)+'</div>'+(extra||'')+'</div>'+IC.right.replace('class="ic"','class="ic chev"')+'</button>';
+}
+function callBtns(b,big){
+  return (tel(b.phone)?'<a class="btn primary'+(big?' big':'')+'" href="'+tel(b.phone)+'" data-act="T:'+esc(b.code)+'">'+IC.phone+'დარეკვა <span class="ph-num">'+esc(shortPhone(b.phone))+'</span></a>':'')+
+    '<button class="btn'+(big?' big':'')+'" data-act="R:'+esc(b.code)+'">'+IC.check+'დავრეკე</button>';
+}
+function callCard(q){
+  const b=q.b, ms=matchesFor(b);
+  const offer=ms.length
+    ? '<div class="offer"><div class="offer-h">შესთავაზეთ'+(ms.length>2?' · '+ms.length+' ობიექტი':'')+'</div>'+
+      ms.slice(0,2).map(m=>miniListing(L(m.listing),chkChips(own(m)))).join('')+
+      (ms.length>2?'<button class="link" data-act="B:'+esc(b.code)+'">ყველა '+ms.length+' ობიექტი</button>':'')+'</div>'
+    : '<div class="offer-none">შესაფერისი აქტიური ობიექტი ჯერ არ არის.</div>';
+  return '<article class="call k-'+q.kind+'"><div class="call-top">'+flag(b)+(b.lastContact?'<span class="last">'+lastLine(b)+'</span>':'')+'</div>'+
+    '<button class="call-name" data-act="B:'+esc(b.code)+'">'+esc(b.name||'უსახელო')+IC.right+'</button>'+
+    '<div class="call-wants">'+esc(wants(b))+'</div>'+reqLine(b)+offer+
+    '<div class="call-btns">'+callBtns(b,true)+'</div></article>';
+}
+
+// ---------- views ----------
+function vToday(){
+  const {due,done}=queue();
+  const c={over:0,today:0,new:0};due.forEach(q=>c[q.kind]++);
+  const total=due.length+done.length;
+  const newL=D.listings.filter(l=>l.added&&daysFrom(l.added)>=-7&&l.status==='აქტიური').sort((a,b)=>a.added<b.added?1:-1);
+  const inQ=new Set(due.map(q=>q.b.code));
+  const newB=D.buyers.filter(b=>b.status==='აქტიური'&&b.added&&daysFrom(b.added)>=-7&&!inQ.has(b.code));
+  const sub=[c.over?'<span><i class="dot over"></i>'+c.over+' ვადაგადაცილებული</span>':'',c.today?'<span><i class="dot today"></i>'+c.today+' დღევანდელი</span>':'',
+    c.new?'<span><i class="dot new"></i>'+c.new+' ახალი მყიდველი</span>':'',done.length?'<span><i class="dot done"></i>'+done.length+' უკვე დარეკილი</span>':''].join('');
+  const head=due.length?'<h1>დღეს <b>'+due.length+'</b> ზარი გაქვთ</h1>'
+    :(done.length?'<h1>დღევანდელი ზარები შესრულებულია</h1>':'<h1>დღეს დასარეკი არავინ არის</h1>');
+  let h='<div class="home"><div>'+
+    '<div class="hello">'+head+(sub?'<div class="sub">'+sub+'</div>':'<div class="sub">ახალ ობიექტებს და შესაბამისობებს გადახედეთ.</div>')+
+      (total?'<div class="prog"><i style="width:'+Math.round(done.length/total*100)+'%"></i></div>':'')+'</div>'+
+    due.map(callCard).join('')+
+    (done.length?'<div class="block" style="margin-top:28px"><div class="sec-h"><h2>დღეს დარეკილი</h2><span class="pill">'+done.length+'</span></div><div class="panel">'+
+      done.map(b=>'<button class="done-row" data-act="B:'+esc(b.code)+'"><b>'+esc(b.name||'უსახელო')+'</b><span class="r">'+[esc(b.lastResult||''),b.next?'შემდეგი '+shortD(b.next):''].filter(Boolean).join(' · ')+'</span></button>').join('')+'</div></div>':'')+
+  '</div><div>';
+  const actL=D.listings.filter(l=>l.status==='აქტიური').length, actB=D.buyers.filter(b=>b.status==='აქტიური').length;
+  h+='<div class="stats"><button class="stat" data-act="V:listings"><b>'+actL+'</b>აქტიური ობიექტი</button>'+
+    '<button class="stat" data-act="V:buyers"><b>'+actB+'</b>აქტიური მყიდველი</button>'+
+    '<button class="stat" data-act="V:matches"><b>'+D.matches.length+'</b>შესაბამისობა</button></div>';
+  if(D.who==='ირაკლი')h+=todoBlock();
+  h+='<div class="block"><div class="sec-h"><h2>ახალი ობიექტები</h2><span class="pill">'+newL.length+'</span><button class="link more" data-act="V:listings">ყველა</button></div>'+
+    (newL.length?'<div class="panel">'+newL.map(l=>{const ms=matchesOf(l);return miniListing(l,ms.length?'<div class="fit">ერგება: '+ms.map(m=>esc(B(m.buyer).name)).join(', ')+'</div>':'')}).join('')+'</div>'
+      :'<div class="empty">ამ კვირაში ახალი ობიექტი არ დამატებულა.</div>')+'</div>';
+  if(newB.length)h+='<div class="block"><div class="sec-h"><h2>ახალი მყიდველები</h2><span class="pill">'+newB.length+'</span></div><div class="rows">'+newB.map(buyerRow).join('')+'</div></div>';
+  return h+'</div></div>';
+}
+// Irakli only: what is missing in the sheet. Capped so a messy sheet doesn't flood the page.
+function todoBlock(){
+  const items=[];
+  D.listings.forEach(l=>{
+    const why=[];
+    if(l.status==='მონახაზი')why.push('მონახაზი');
+    if(l.status==='აქტიური'){
+      if(!l.photos.length)why.push('ფოტო არ არის');
+      if(!l.ready)why.push('„მზადაა" არ არის მონიშნული');
+      else if(!l.sent&&daysFrom(l.updated||l.added)<-1)why.push('ტელეგრამში არ გაგზავნილა');
+      if(l.price==null)why.push('ფასი აკლია');
+      if(l.type==='მიწის ნაკვეთი'&&l.land==null)why.push('ფართი აკლია');
+    }
+    if(why.length)items.push([l,why]);
+  });
+  if(!items.length)return '';
+  const cap=6, shown=TODO_ALL?items:items.slice(0,cap);
+  return '<div class="block"><div class="sec-h"><h2>შესავსები</h2><span class="pill">'+items.length+'</span></div><div class="panel">'+
+    shown.map(([l,w])=>'<button class="todo" data-act="L:'+esc(l.code)+'"><span>'+esc(l.code)+'  ·  '+esc(l.title||l.type)+'</span><span class="why">'+esc(w.join(', '))+'</span></button>').join('')+
+    (items.length>cap?'<button class="link" data-act="TD:">'+(TODO_ALL?'ნაკლების ჩვენება':'ყველას ჩვენება ('+items.length+')')+'</button>':'')+'</div></div>';
+}
+
+function uniq(a){return [...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,'ka'))}
+function sel(f,label,vals,cur,allLabel){return '<label>'+label+'<select data-f="'+f+'"><option value="">'+allLabel+'</option>'+vals.map(v=>'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'}
+function filterSelects(){
+  const ls=D.listings;
+  return sel('region','რეგიონი',uniq(ls.map(l=>l.region)),F.region,'ყველა რეგიონი')+
+    sel('status','სტატუსი',uniq(ls.map(l=>l.status).concat(['აქტიური'])),F.status,'ყველა სტატუსი')+
+    sel('deal','გარიგება',uniq(ls.map(l=>l.deal)),F.deal,'იყიდება და ქირავდება')+
+    '<label>დალაგება<select data-f="sort"><option value="new"'+(F.sort==='new'?' selected':'')+'>ჯერ ახალი</option><option value="cheap"'+(F.sort==='cheap'?' selected':'')+'>ჯერ იაფი</option><option value="dear"'+(F.sort==='dear'?' selected':'')+'>ჯერ ძვირი</option></select></label>';
+}
+function filtered(){
+  let list=D.listings.filter(l=>(!F.type||l.type===F.type)&&(!F.region||l.region===F.region)&&(!F.status||l.status===F.status)&&(!F.deal||l.deal===F.deal));
+  if(F.q){const q=F.q.toLowerCase();list=list.filter(l=>[l.code,l.title,l.city,l.district,l.address,l.region,l.owner,l.cadastral].join(' ').toLowerCase().includes(q))}
+  const rentLast=(a,b)=>(isRent(a)?1:0)-(isRent(b)?1:0);
+  const s={new:(a,b)=>(a.added<b.added?1:-1),cheap:(a,b)=>rentLast(a,b)||(a.price??1e15)-(b.price??1e15),dear:(a,b)=>rentLast(a,b)||(b.price??-1)-(a.price??-1)}[F.sort];
+  return list.sort(s);
+}
+function nFilters(){return (F.region?1:0)+(F.status!=='აქტიური'?1:0)+(F.deal?1:0)}
+function fbtnHtml(){const n=nFilters();return IC.filter+'ფილტრი'+(n?' ('+n+')':'')}
+function vListings(){
+  return '<div class="tools"><div class="search">'+IC.search+'<input id="fq" type="search" placeholder="ძებნა…" aria-label="ობიექტების ძებნა" value="'+esc(F.q)+'" autocomplete="off"></div>'+
+    '<button class="btn fbtn" id="fbtn" data-act="FO:">'+fbtnHtml()+'</button></div>'+
+    '<div class="chips">'+TYPE_CHIPS.map(([v,t])=>'<button class="chip'+(F.type===v?' on':'')+'" data-act="FT:'+esc(v)+'">'+t+'</button>').join('')+'</div>'+
+    '<div class="fpanel">'+filterSelects()+'</div><div id="lres">'+listResults()+'</div>';
+}
+function listResults(){
+  const list=filtered();
+  const desc=[F.status||'ყველა სტატუსი',F.type,F.region,F.deal].filter(Boolean).map(esc).join(' · ');
+  const dirty=F.q||F.type||F.region||F.deal||F.status!=='აქტიური'||F.sort!=='new';
+  return '<div class="summary"><span><b>'+list.length+' ობიექტი</b>  ·  '+desc+'</span>'+(dirty?'<button class="link" data-act="FX:">ფილტრის მოხსნა</button>':'')+'</div>'+
+    (list.length?'<div class="grid">'+list.slice(0,F.shown).map(card).join('')+'</div>'+
+      (list.length>F.shown?'<button class="btn more-btn" data-act="FM:">მეტის ჩვენება ('+(list.length-F.shown)+')</button>':'')
+      :'<div class="empty">ამ ფილტრით ობიექტი ვერ მოიძებნა.</div>');
+}
+function card(l){
+  const ms=matchesOf(l), bits=factBits(l), n=l.photos.length;
+  const util=l.type==='მიწის ნაკვეთი'?shortUtil(l.utilities):[];
+  return '<article class="card" data-act="L:'+esc(l.code)+'"><div class="ph">'+pic(l.photos[0],800,'',n?'':'ფოტო ჯერ არ არის')+
+      (l.exclusive?'<span class="badge-ex">ექსკლუზივი</span>':'')+(l.status!=='აქტიური'?'<span class="stc"><span class="st '+esc(l.status)+'">'+esc(l.status)+'</span></span>':'')+
+      (n>1?'<span class="phn">'+IC.cam+n+'</span>':'')+'</div>'+
+    '<div class="body"><div class="price">'+priceHtml(l)+'</div><h3>'+esc(l.title||l.type)+'</h3><div class="place">'+esc(place(l))+(isRent(l)?'  ·  ქირავდება':'')+'</div>'+
+    (util.length?'<div class="util">'+util.map(esc).join(' · ')+'</div>':'')+
+    '<div class="facts"><span class="fx">'+bits.map(x=>'<span>'+esc(x)+'</span>').join('')+'</span><span class="code">'+esc(l.code)+'</span></div>'+
+    (ms.length?'<div class="fits">ერგება '+ms.length+' მყიდველს: '+ms.map(m=>esc(firstName(B(m.buyer).name))).join(', ')+'</div>':'')+'</div></article>';
+}
+function openFilters(){
+  ASK=null;
+  $('sheet').innerHTML='<div class="ey">ობიექტები</div><h3>ფილტრი</h3><div class="fsheet">'+filterSelects()+'</div>'+
+    '<div class="row2"><button class="btn big" data-act="FX:">გასუფთავება</button><button class="btn primary big" id="fshow" data-act="MX:"></button></div>';
+  fshow();openModal();
+}
+function fshow(){const b=$('fshow');if(b)b.textContent='ჩვენება — '+filtered().length}
+
+function buyerRow(b){
+  const n=matchesFor(b).length;
+  return '<div class="brow"><button class="brow-main" data-act="B:'+esc(b.code)+'"><div class="nm"><b>'+esc(b.name||'უსახელო')+'</b>'+(b.status==='აქტიური'?flag(b):'<span class="st '+esc(b.status)+'">'+esc(b.status)+'</span>')+'</div>'+
+    '<div class="w">'+esc(wants(b))+'</div>'+((b.lastContact||n)?'<div class="i">'+[b.lastContact?lastLine(b):'',n?'<span class="fitn">'+n+' შესაფერისი ობიექტი</span>':''].filter(Boolean).join('  ·  ')+'</div>':'')+'</button>'+
+    (tel(b.phone)?'<a class="icon-btn primary" href="'+tel(b.phone)+'" data-act="T:'+esc(b.code)+'" aria-label="დარეკვა: '+esc(b.name)+'">'+IC.phone+'</a>':'')+'</div>';
+}
+function vBuyers(){
+  return '<div class="tools"><div class="search">'+IC.search+'<input id="bq" type="search" placeholder="ძებნა: სახელი, ტელეფონი…" aria-label="მყიდველების ძებნა" value="'+esc(BF.q)+'" autocomplete="off"></div></div>'+
+    '<div class="chips">'+BUYER_CHIPS.map(([v,t])=>'<button class="chip'+(BF.status===v?' on':'')+'" data-act="BS:'+esc(v)+'">'+t+'</button>').join('')+'</div>'+
+    '<div id="bres">'+buyerResults()+'</div>';
+}
+function buyerResults(){
+  let list=D.buyers.filter(b=>!BF.status||b.status===BF.status);
+  if(BF.q){const q=BF.q.toLowerCase();list=list.filter(b=>[b.code,b.name,b.phone,String(b.phone).replace(/\D/g,''),(b.types||[]).join(' '),(b.regions||[]).join(' '),b.notes].join(' ').toLowerCase().includes(q))}
+  list.sort(byUrg);
+  return '<div class="summary"><b>'+list.length+' მყიდველი</b></div>'+
+    (list.length?'<div class="rows">'+list.map(buyerRow).join('')+'</div>':'<div class="empty">მყიდველი ვერ მოიძებნა.</div>');
+}
+
+// ---------- matches ----------
+function verdict(m){
+  const c=own(m), b=B(m.buyer);
+  const v=c.length?c.map(x=>'<span class="vch warn">'+esc(x)+'</span>').join('')
+    :'<span class="vch ok">'+IC.check+((b.must||b.never)?'ძირითადი პირობებით ერგება':'სრულად ერგება')+'</span>';
+  return v+(m.state?'<span class="vch state">'+esc(m.state)+'</span>':'');
+}
+function mRow(m){
+  const l=L(m.listing);
+  return '<button class="mrow" data-act="L:'+esc(l.code)+'">'+pic(l.photos[0],300,'th')+
+    '<span class="mt"><span class="t">'+esc(l.title||l.type)+'</span>'+
+    '<span class="s"><b>'+priceTxt(l)+'</b>  ·  '+esc(factBits(l)[0]||'')+'  ·  '+esc(l.district||l.city||l.region)+'</span>'+
+    '<span class="chips2">'+verdict(m)+'</span>'+(m.note?'<span class="note-c">'+esc(m.note)+'</span>':'')+'</span></button>';
+}
+function vMatches(){
+  const groups={};D.matches.forEach(m=>{if(B(m.buyer)&&L(m.listing))(groups[m.buyer]=groups[m.buyer]||[]).push(m)});
+  const bs=Object.keys(groups).map(B).sort(byUrg);
+  return '<div class="mpage"><div class="sec-h"><h1 class="page-h" style="margin:0">შესაბამისობები</h1><span class="pill">'+D.matches.length+'</span></div>'+
+    '<p class="lead" style="margin-top:0">აქტიური მყიდველები და მათთვის შესაფერისი აქტიური ობიექტები. ზემოთ არიან ისინი, ვისაც ყველაზე ადრე უნდა დაურეკოთ.</p>'+
+    (bs.length?bs.map(b=>{const ms=matchesFor(b);return '<section class="mg"><div class="mg-h"><button class="mg-who" data-act="B:'+esc(b.code)+'">'+
+        '<span class="mg-name">'+esc(b.name||'უსახელო')+IC.right+'</span><span class="mg-w">'+esc(wants(b))+'</span></button>'+
+        (tel(b.phone)?'<a class="icon-btn primary" href="'+tel(b.phone)+'" data-act="T:'+esc(b.code)+'" aria-label="დარეკვა: '+esc(b.name)+'">'+IC.phone+'</a>':'')+'</div>'+
+      '<div class="mg-pad"><div class="mg-meta">'+flag(b)+(b.lastContact?'<span class="last">'+lastLine(b)+'</span>':'')+'</div>'+reqLine(b)+'</div>'+
+      ms.map(mRow).join('')+'</section>'}).join('')
+     :'<div class="empty">ჯერ არცერთი აქტიური მყიდველი არ ერგება აქტიურ ობიექტს.</div>')+'</div>';
+}
+
+function vOverview(){
+  const by=(arr,f)=>{const o={};arr.forEach(x=>{const k=f(x)||'—';o[k]=(o[k]||0)+1});return Object.entries(o).sort((a,b)=>b[1]-a[1])};
+  const tbl=(title,rows,head)=>'<div><div class="sec-h"><h2>'+title+'</h2></div><table class="t"><tr><th>'+head[0]+'</th><th style="text-align:right">'+head[1]+'</th></tr>'+
+    (rows.length?rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td class="num">'+r[1]+'</td></tr>').join(''):'<tr><td colspan="2" class="muted">მონაცემი არ არის</td></tr>')+'</table></div>';
+  const act=D.listings.filter(l=>l.status==='აქტიური');
+  const ppm=(pred,size)=>{const reg={};act.filter(l=>!isRent(l)&&pred(l)).forEach(l=>{const s=size(l);if(l.price&&s)(reg[l.region]=reg[l.region]||[]).push(l.price/s)});
+    return Object.entries(reg).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length,v.length]).sort((a,b)=>b[1]-a[1])};
+  const ppmTbl=(title,rows)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return '<div><div class="sec-h"><h2>'+title+'</h2></div><table class="t"><tr><th>რეგიონი</th><th style="width:30%"></th><th style="text-align:right">$ / მ²</th><th style="text-align:right">რაოდ.</th></tr>'+
+    (rows.length?rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td><div class="bar" style="width:'+(r[1]/mx*100).toFixed(0)+'%"></div></td><td class="num">'+usd(r[1])+'</td><td class="num">'+r[2]+'</td></tr>').join(''):'<tr><td colspan="4" class="muted">მონაცემი არ არის</td></tr>')+'</table></div>'};
+  const calls=D.buyers.filter(b=>b.lastContact&&daysFrom(b.lastContact)>=-7).length;
+  const kpi=(n,l)=>'<div class="kpi"><div class="n">'+n+'</div><div class="l">'+l+'</div></div>';
+  return '<h1 class="page-h">მიმოხილვა</h1>'+
+    '<div class="kpis">'+kpi(act.length,'აქტიური ობიექტი')+kpi(D.buyers.filter(b=>b.status==='აქტიური').length,'აქტიური მყიდველი')+kpi(D.matches.length,'შესაბამისობა')+kpi(calls,'ზარი ბოლო 7 დღეში')+'</div>'+
+    '<div class="two block">'+ppmTbl('მიწა: 1 მ²-ის საშუალო ფასი',ppm(l=>l.type==='მიწის ნაკვეთი',l=>l.land))+ppmTbl('სახლი, ბინა: 1 მ²-ის საშუალო ფასი',ppm(l=>l.type!=='მიწის ნაკვეთი',l=>l.area||l.land))+'</div>'+
+    '<div class="two block">'+tbl('ობიექტები სტატუსით',by(D.listings,l=>l.status),['სტატუსი','რაოდენობა'])+tbl('აქტიური ობიექტები ტიპით',by(act,l=>l.type),['ტიპი','რაოდენობა'])+'</div>'+
+    '<div class="two block">'+tbl('მყიდველები სტატუსით',by(D.buyers,b=>b.status),['სტატუსი','რაოდენობა'])+tbl('ბოლო ზარის შედეგი',by(D.buyers.filter(b=>b.lastResult),b=>b.lastResult),['შედეგი','მყიდველი'])+'</div>'+
+    '<p class="muted" style="font-size:.85rem">ქირავდება-ობიექტები 1 მ²-ის საშუალო ფასში არ შედის.</p>';
+}
+
+// ---------- listing detail ----------
+function pubMsg(){return D.who==='ირაკლი'?'ობიექტი საჯარო არ არის. გასაგზავნად ცხრილში მონიშნეთ „საჯარო".':'ობიექტი საჯარო არ არის. გასაგზავნად ირაკლიმ ცხრილში „საჯარო" უნდა მონიშნოს.'}
+function openListing(code,noPush){
+  const l=L(code);if(!l)return;
+  CUR={d:'L',c:code};GAL={ids:l.photos,i:0};
+  $('ovTitle').textContent=l.code+'  ·  '+(l.title||'');
+  const ms=matchesOf(l);
+  const kv=[['ტიპი',l.type],['გარიგება',l.deal],['მისამართი',l.address||place(l)],
+    ['მიწის ფართი',m2(l.land)],['ფართი',l.type==='მიწის ნაკვეთი'?'':m2(l.area)],['ოთახები',l.rooms],['სართული',l.floor],
+    ['მდგომარეობა',l.condition],['მიწის კატეგორია',l.landCat],['კომუნიკაციები',l.utilities],['საკადასტრო კოდი',l.cadastral],
+    ['წყარო',l.source],['დამატებულია',iso2d(l.added)],['განახლდა',iso2d(l.updated)]].filter(r=>r[1]!==''&&r[1]!=null);
+  const kf=l.type==='მიწის ნაკვეთი'
+    ? [[m2(l.land)||'—','მიწის ფართი'],[l.landCat||'—','კატეგორია'],[shortUtil(l.utilities).join(', ')||'—','კომუნიკაციები']]
+    : [[m2(l.area)||'—','ფართი'],[l.rooms!=null?l.rooms+' ოთახი':'—','ოთახები'],[l.land!=null?m2(l.land):(l.floor||'—'),l.land!=null?'ეზო':'სართული']];
+  const n=l.photos.length;
+  const gal='<div class="gal">'+(n?'<div class="gal-strip" id="galStrip">'+l.photos.map((id,i)=>'<img loading="'+(i<2?'eager':'lazy')+'" decoding="async" alt="" data-id="'+esc(id)+'" data-w="1200" src="'+esc(img(id,1200))+'" data-act="G:'+i+'">').join('')+'</div>'+
+      (n>1?'<button class="gal-nav l" data-act="GN:-1" aria-label="წინა ფოტო">'+IC.back+'</button><button class="gal-nav r" data-act="GN:1" aria-label="შემდეგი ფოტო">'+IC.right+'</button>':'')+
+      '<div class="gal-count" id="galCount">1 / '+n+'</div><button class="gal-full" data-act="G:-1">'+IC.expand+'სრულ ეკრანზე</button>'
+      :pic('',0,'','ფოტოები ჯერ არ არის'))+'</div>'+
+    (n>1?'<div class="thumbs" id="thumbs">'+l.photos.map((id,i)=>'<button data-act="GT:'+i+'" aria-label="ფოტო '+(i+1)+'"'+(i?'':' class="on"')+'>'+pic(id,200)+'</button>').join('')+'</div>':'');
+  const internal=[l.ownerPrice&&l.ownerPrice!==l.price?'მესაკუთრის ფასი '+usd(l.ownerPrice):'',l.commission?'საკომისიო '+esc(l.commission):''].filter(Boolean).join('  ·  ');
+  const side='<div class="eyebrow"><span class="st '+esc(l.status)+'">'+esc(l.status)+'</span><span>'+esc(l.code)+'</span>'+(l.exclusive?'<span style="color:var(--gold);font-weight:500">ექსკლუზივი</span>':'')+(isRent(l)?'<span>ქირავდება</span>':'')+'</div>'+
+    '<div class="d-title">'+esc(l.title||l.type)+'</div><div class="place">'+esc(place(l))+'</div>'+
+    '<div class="d-price">'+priceHtml(l)+'</div>'+(internal?'<div class="d-int">'+internal+'</div>':'')+
+    '<div class="keyfacts">'+kf.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
+    (l.owner||l.ownerPhone?'<div class="box"><h3>მესაკუთრე</h3><div class="who">'+esc(l.owner||'—')+'</div>'+
+      (tel(l.ownerPhone)?'<a class="btn primary wide" href="'+tel(l.ownerPhone)+'">'+IC.phone+'<span class="cl2"><b>მესაკუთრეს დარეკვა</b><span>'+esc(l.ownerPhone)+'</span></span></a>':'')+'</div>':'')+
+    '<div class="cpy">'+(l.isPublic
+      ?'<button class="btn wide" data-act="C:'+esc(l.code)+'">'+IC.share+'კლიენტისთვის ტექსტი</button>'
+      :'<button class="btn wide" disabled aria-disabled="true">'+IC.share+'კლიენტისთვის ტექსტი</button><div class="pubnote">'+pubMsg()+'</div>')+'</div>';
+  const safeMap=safeUrl(l.map), safeFolder=safeUrl(l.folder);
+  const main='<div class="dsec first"><h2>შესაფერისი მყიდველები <span class="pill">'+ms.length+'</span></h2>'+
+      (ms.length?'<div class="panel">'+ms.sort((x,y)=>byUrg(B(x.buyer),B(y.buyer))).map(m=>{const b=B(m.buyer);return '<div class="match-buyer"><button class="brow-main" data-act="B:'+esc(b.code)+'"><b>'+esc(b.name||'უსახელო')+'</b><div class="w muted" style="font-size:.88rem">'+esc(budget(b))+'  ·  '+lastLine(b)+'</div>'+
+        chkChips(own(m))+(m.note?'<div class="note-c">'+esc(m.note)+'</div>':'')+'</button>'+
+        (tel(b.phone)?'<a class="icon-btn primary" href="'+tel(b.phone)+'" data-act="T:'+esc(b.code)+'" aria-label="დარეკვა: '+esc(b.name)+'">'+IC.phone+'</a>':'')+'</div>'}).join('')+'</div>'
+       :'<div class="empty">აქტიური მყიდველებიდან ამ ობიექტს ჯერ არავინ ერგება.</div>')+'</div>'+
+    ((l.descKa||l.descEn)?'<div class="dsec"><h2>აღწერა</h2>'+(l.descKa&&l.descEn?'<div class="seg"><button class="on" data-act="DL:ka">ქართული</button><button data-act="DL:en">ინგლისური</button></div>':'')+
+      '<div class="desc" id="desc">'+esc(l.descKa||l.descEn)+'</div></div>':'')+
+    '<div class="dsec"><h2>დეტალები</h2><dl class="kv">'+kv.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+
+      ((safeMap||safeFolder)?'<div class="links">'+(safeMap?'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeMap)+'">'+IC.map+'რუკა</a>':'')+
+      (safeFolder?'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeFolder)+'">'+IC.folder+'ფოტოების საქაღალდე</a>':'')+'</div>':'')+'</div>'+
+    (l.notes?'<div class="dsec"><h2>შენიშვნები</h2><div class="desc">'+linkify(l.notes)+'</div></div>':'');
+  $('ovBody').innerHTML='<div class="dt"><div class="dt-gal">'+gal+'</div><div class="dt-side">'+side+'</div><div class="dt-main">'+main+'</div></div>';
+  const st=$('galStrip');if(st)st.addEventListener('scroll',()=>{const i=Math.round(st.scrollLeft/st.clientWidth);if(i!==GAL.i)galMark(i)},{passive:true});
+  showOv(noPush);
+}
+function linkify(s){return esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a target="_blank" rel="noopener" href="$1">$1</a>')}
+function galMark(i){GAL.i=i;const c=$('galCount');if(c)c.textContent=(i+1)+' / '+GAL.ids.length;
+  const t=$('thumbs');if(t){[...t.children].forEach((x,j)=>x.classList.toggle('on',j===i));const el=t.children[i];if(el)t.scrollTo({left:el.offsetLeft-t.clientWidth/2+el.clientWidth/2,behavior:'smooth'})}}
+function galTo(i,instant){const st=$('galStrip');if(!st)return;const n=GAL.ids.length;i=(i+n)%n;st.scrollTo({left:i*st.clientWidth,behavior:instant?'auto':'smooth'});galMark(i)}
+
+// ---------- photo viewer (has its own history entry: Android back closes only the viewer) ----------
+function openViewer(i){
+  if(i<0)i=GAL.i;if(!GAL.ids.length)return;
+  const v=$('viewer');
+  v.innerHTML='<div class="v-strip" id="vStrip">'+GAL.ids.map(id=>'<div><img loading="lazy" decoding="async" alt="" data-id="'+esc(id)+'" data-w="1600" src="'+esc(img(id,1600))+'"></div>').join('')+'</div>'+
+    '<div class="v-count" id="vCount"></div><button class="v-close" data-act="X:" aria-label="დახურვა">'+IC.close+'</button>'+
+    (GAL.ids.length>1?'<button class="v-nav l" data-act="VN:-1" aria-label="წინა ფოტო">'+IC.back+'</button><button class="v-nav r" data-act="VN:1" aria-label="შემდეგი ფოტო">'+IC.right+'</button>':'');
+  v.classList.add('show');
+  const s=$('vStrip');s.scrollLeft=i*s.clientWidth;vMark(i);
+  s.addEventListener('scroll',()=>vMark(Math.round(s.scrollLeft/s.clientWidth)),{passive:true});
+  navPush({d:'V',c:CUR&&CUR.c});
+}
+function vMark(i){const c=$('vCount');if(c)c.textContent=(i+1)+' / '+GAL.ids.length}
+function closeViewer(){const v=$('viewer');if(!v.classList.contains('show'))return;const s=$('vStrip');const i=Math.round(s.scrollLeft/s.clientWidth);v.classList.remove('show');v.innerHTML='';galTo(i,true)}
+
+// ---------- buyer detail ----------
+function openBuyer(code,noPush){
+  const b=B(code);if(!b)return;
+  CUR={d:'B',c:code};
+  $('ovTitle').textContent=b.code+'  ·  '+(b.name||'');
+  const ms=matchesFor(b);
+  const kv=[['რას ეძებს',(b.types||[]).join(', ')],['გარიგება',b.deal],['რეგიონები',(b.regions||[]).join(', ')],
+    ['უბნები',(b.districts||[]).join(', ')],['ბიუჯეტი',budget(b)],['მიწის ფართი მინ.',m2(b.landMin)],['ფართი მინ.',m2(b.areaMin)],['ოთახები მინ.',b.roomsMin],
+    ['დაფინანსება',b.financing],['ვადა',b.when],['წყარო',b.source],['დამატებულია',iso2d(b.added)],['კოდი',b.code]].filter(r=>r[1]!==''&&r[1]!=null);
+  const side='<div class="eyebrow">'+(b.status==='აქტიური'?flag(b):'<span class="st '+esc(b.status)+'">'+esc(b.status)+'</span>')+'</div>'+
+    '<div class="d-title">'+esc(b.name||'უსახელო')+'</div><div class="place">'+esc(wants(b))+'</div>'+
+    '<div class="keyfacts">'+
+      '<div><b>'+(b.lastContact?shortD(b.lastContact):'—')+'</b><span>ბოლო ზარი</span></div>'+
+      '<div><b>'+esc(b.lastResult||'—')+'</b><span>შედეგი</span></div>'+
+      '<div><b>'+(b.next?dayD(b.next):'—')+'</b><span>შემდეგი ზარი</span></div></div>'+
+    '<div class="dock'+(b.phone?'':' one')+'">'+callBtns(b)+'</div>'+
+    ((b.must||b.never)?'<div class="dsec"><h2>მოთხოვნები</h2><div class="req">'+(b.must?'<div class="must"><b>აუცილებელი:</b>'+esc(b.must)+'</div>':'')+(b.never?'<div class="never"><b>მიუღებელი:</b>'+esc(b.never)+'</div>':'')+'</div></div>':'');
+  const offer='<div class="dsec first"><h2>შესთავაზეთ <span class="pill">'+ms.length+'</span></h2>'+
+    (ms.length?'<div class="panel">'+ms.map(m=>{const l=L(m.listing);return '<div class="offer-item">'+miniListing(l,chkChips(own(m))+(m.state?'<div class="fit">'+esc(m.state)+'</div>':''))+
+      (m.note?'<div class="note-c">'+esc(m.note)+'</div>':'')+'<div class="acts">'+(l.isPublic
+        ?'<button class="btn" data-act="C:'+esc(l.code)+'">'+IC.share+'ტექსტი '+esc(forName(b.name))+'</button>'
+        :'<span class="muted">კლიენტისთვის ტექსტი: ობიექტი საჯარო არ არის</span>')+'</div></div>'}).join('')+'</div>'
+     :'<div class="empty">აქტიური ობიექტებიდან ამ მყიდველს ჯერ არაფერი ერგება.</div>')+'</div>';
+  const main=offer+'<div class="dsec"><h2>დეტალები</h2><dl class="kv">'+(tel(b.phone)?'<dt>ტელეფონი</dt><dd class="tl"><a class="tlink" href="'+tel(b.phone)+'" data-act="T:'+esc(b.code)+'">'+esc(b.phone)+'</a></dd>':'')+kv.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl></div>'+
+    (b.notes?'<div class="dsec"><h2>შენიშვნები</h2><div class="desc">'+linkify(b.notes)+'</div></div>':'')+
+    '<div class="dsec"><h2>ზარების ისტორია</h2>'+(Array.isArray(b.calls)&&b.calls.length
+      ?'<div class="panel">'+b.calls.map(c=>'<div class="done-row" style="cursor:default"><b>'+esc(iso2d(c.date))+'</b><span class="r">'+[esc(c.result),esc(c.who),esc(c.note)].filter(Boolean).join(' · ')+'</span></div>').join('')+'</div>'
+      :'<div class="muted" style="font-size:.92rem">'+(b.lastContact?'ბოლო ზარი: '+iso2d(b.lastContact)+(b.lastResult?' — '+esc(b.lastResult):'')+'. სრული ისტორია ჟურნალშია.':'ზარი ჯერ არ ჩაწერილა.')+'</div>')+'</div>';
+  $('ovBody').innerHTML='<div class="dt buyer"><div class="dt-side">'+side+'</div><div class="dt-main">'+main+'</div></div>';
+  showOv(noPush);
+}
+
+// ---------- overlay + history ----------
+// NAV mirrors the history entries we pushed (listing/buyer pages and the photo viewer).
+// In-app back pops one level ourselves and skips the matching history event.
+const NAV=[];let SKIP=0;
+function navPush(st){
+  if(st.d!=='V'&&NAV.length){NAV[NAV.length-1].y=$('ov').scrollTop}
+  NAV.push(st);try{HIST.push({d:st.d,c:st.c},null,st.d+'-'+(st.c||''))}catch(e){}
+}
+function showOv(noPush){
+  const o=$('ov'),was=o.classList.contains('show');
+  if(!noPush&&was&&NAV.length)NAV[NAV.length-1].y=o.scrollTop;
+  o.classList.add('show');if(!noPush||!was)o.scrollTop=0;document.body.style.overflow='hidden';
+  if(!noPush){NAV.push({d:CUR.d,c:CUR.c});try{HIST.push({d:CUR.d,c:CUR.c},null,CUR.d+'-'+CUR.c)}catch(e){}}
+}
+function reopen(){const t=$('ov').scrollTop;CUR.d==='L'?openListing(CUR.c,true):openBuyer(CUR.c,true);$('ov').scrollTop=t}
+function hideOv(){NAV.length=0;$('ov').classList.remove('show');document.body.style.overflow='';CUR=null;render()}
+function applyPop(popped){
+  if(popped&&popped.d==='V'){closeViewer();return}
+  const t=NAV[NAV.length-1];
+  if(!t){hideOv();return}
+  if(t.d==='L')openListing(t.c,true);else openBuyer(t.c,true);
+  $('ov').scrollTop=t.y||0;
+}
+function navBack(){   // one level: viewer -> listing -> previous page -> home
+  if(!NAV.length){closeViewer();if($('ov').classList.contains('show'))hideOv();return}
+  const top=NAV.pop();
+  SKIP++;try{HIST.go(-1)}catch(e){SKIP--}
+  applyPop(top);
+}
+function closeAll(extra){
+  const n=NAV.length+(extra||0);closeViewer();
+  if(n){SKIP++;try{HIST.go(-n)}catch(e){SKIP--}}
+  NAV.length=0;$('ov').classList.remove('show');document.body.style.overflow='';CUR=null;
+}
+try{HIST.setChangeHandler(()=>{
+  if(SKIP>0){SKIP--;return}
+  if(MODAL_H){MODAL_H=false;closeModal(true);return}   // hardware / browser back closes only the open sheet
+  if(!NAV.length){closeViewer();if($('ov').classList.contains('show'))hideOv();return}
+  applyPop(NAV.pop());
+})}catch(e){}
+
+// ---------- call result ----------
+function askCall(code,auto){
+  const b=B(code);if(!b||SAVING)return;ASK=code;PENDING=null;
+  const rs=results();
+  $('sheet').innerHTML='<div class="ey">'+(auto?'ზარი დასრულდა?':'დავრეკე')+'</div><h3>ზარის შედეგი — '+esc(b.name||b.code)+'</h3><div class="sw">'+esc(wants(b))+'</div>'+
+    '<div class="opts">'+rs.map((r,i)=>{const nx=r.days!=null?addDays(D.today,r.days):'';
+      return '<button class="opt" data-act="S:'+i+'"><span class="l">'+esc(r.label)+'</span>'+
+        (nx?'<span class="s">შემდეგი ზარი: '+dayD(nx)+' ('+rel(nx)+')</span>':'')+'</button>'}).join('')+'</div>'+
+    '<div class="sheet-err" id="sheetErr"></div><button class="link cancel" data-act="MX:">გაუქმება — არაფერი შეინახება</button>';
+  openModal();
+}
+function openModal(){
+  if(!MODAL_H){MODAL_H=true;try{HIST.push({d:'M'},null,'sheet')}catch(e){MODAL_H=false}}
+  $('modal').classList.add('show');
+}
+function closeModal(noHist){   // noHist: the history entry is already gone (back button) or handled by the caller
+  if(SAVING)return;
+  $('modal').classList.remove('show');ASK=null;PENDING=null;
+  if(MODAL_H){MODAL_H=false;if(!noHist){SKIP++;try{HIST.go(-1)}catch(e){SKIP--}}}
+}
+function saveCall(i,btn){
+  const code=ASK,r=results()[i];if(!code||!r)return;
+  const opts=document.querySelectorAll('#sheet .opt');opts.forEach(x=>x.disabled=true);
+  const lab=btn.querySelector('.l');lab.textContent='ინახება…';$('sheetErr').style.display='none';
+  const cx=document.querySelector('#sheet .cancel');cx.style.visibility='hidden';SAVING=true;
+  server().withSuccessHandler(res=>{
+    SAVING=false;
+    const v={lastContact:res.lastContact,lastResult:res.lastResult,next:res.next};
+    PATCH[code]={t:Date.now(),v};
+    const b=B(code);if(b)Object.assign(b,v);
+    closeModal();toast('შენახულია: '+(b.name||code)+'. შემდეგი ზარი: '+dayD(res.next)+'.');
+    render();
+    if(CUR&&$('ov').classList.contains('show'))reopen();
+  }).withFailureHandler(()=>{
+    SAVING=false;opts.forEach(x=>x.disabled=false);lab.textContent=r.label;cx.style.visibility='';
+    const er=$('sheetErr');er.textContent='ვერ შეინახა. შეამოწმეთ ინტერნეტი და კიდევ ერთხელ სცადეთ.';er.style.display='block';
+  }).logCall(KEY,code,r.label);
+}
+
+// ---------- copy for client (only listings marked საჯარო) ----------
+const COPY={map:false,photos:true,desc:true};
+function clientText(l){
+  if(!l||!l.isPublic)return '';
+  const out=[l.title||l.type||l.code,''];if(place(l))out.push('მდებარეობა: '+place(l));
+  if(l.price!=null)out.push((isRent(l)?'ქირა: '+usd(l.price)+' / თვე':'ფასი: '+usd(l.price)+(l.ppm?' ('+usd(l.ppm)+' / მ²)':'')));
+  if(l.type!=='მიწის ნაკვეთი'&&l.type)out.push('ტიპი: '+l.type);
+  if(l.land!=null)out.push((l.type==='მიწის ნაკვეთი'?'მიწის ფართი: ':'ეზო: ')+m2(l.land));
+  if(l.area!=null&&l.type!=='მიწის ნაკვეთი')out.push('ფართი: '+m2(l.area));
+  if(l.rooms!=null)out.push('ოთახები: '+l.rooms);
+  if(l.floor)out.push('სართული: '+l.floor);
+  if(l.condition)out.push('მდგომარეობა: '+l.condition);
+  if(l.landCat)out.push('მიწის კატეგორია: '+l.landCat);
+  if(l.utilities)out.push('კომუნიკაციები: '+l.utilities);
+  if(COPY.desc&&l.descKa)out.push('',l.descKa);
+  const links=[];
+  if(COPY.photos&&safeUrl(l.folder))links.push('ფოტოები: '+safeUrl(l.folder));
+  if(COPY.map&&safeUrl(l.map))links.push('რუკა: '+safeUrl(l.map));
+  if(links.length)out.push('',...links);
+  out.push('','„შენი სახლი" · '+l.code);
+  return out.join('\n');   // never: owner, owner phone, cadastral code, owner price, commission, notes
+}
+function openCopy(code){
+  const l=L(code);if(!l||!l.isPublic)return;
+  ASK=null;COPY.map=false;   // the map link is opt-in every time
+  const tg=(k,t,show)=>show?'<label><input type="checkbox" data-copy="'+k+'"'+(COPY[k]?' checked':'')+'>'+t+'</label>':'';
+  $('sheet').innerHTML='<div class="ey">ტექსტი კლიენტისთვის</div><h3>'+esc(l.title||l.type)+'</h3>'+
+    '<div class="sw">ტექსტში არ შედის: მესაკუთრე, მისი ტელეფონი, საკადასტრო კოდი, მესაკუთრის ფასი, საკომისიო და შენიშვნები.</div>'+
+    '<div class="toggles">'+tg('desc','აღწერა',!!l.descKa)+tg('photos','ფოტოების ბმული',!!safeUrl(l.folder))+tg('map','რუკის ბმული',!!safeUrl(l.map))+'</div>'+
+    '<textarea class="copy-text" id="copyText" readonly aria-label="ტექსტი კლიენტისთვის">'+esc(clientText(l))+'</textarea>'+
+    '<div class="sheet-btns">'+(navigator.share?'<button class="btn primary big" data-act="SH:'+esc(code)+'">'+IC.share+'გაზიარება</button>':'')+
+      '<button class="btn big'+(navigator.share?'':' primary')+'" data-act="CP:'+esc(code)+'">'+IC.copy+'კოპირება</button></div>'+
+    '<button class="link cancel" data-act="MX:">დახურვა</button>';
+  $('sheet').querySelectorAll('[data-copy]').forEach(c=>c.addEventListener('change',()=>{COPY[c.dataset.copy]=c.checked;$('copyText').value=clientText(l)}));
+  openModal();
+}
+function copyText(l){
+  const t=clientText(l);if(!t)return;
+  const done=()=>{closeModal();toast('ტექსტი დაკოპირდა. ჩასვით Viber-ში ან WhatsApp-ში.')};
+  const legacy=()=>{const ta=$('copyText');ta.removeAttribute('readonly');ta.select();ta.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.setAttribute('readonly','');
+    ok?done():toast('ავტომატურად ვერ დაკოპირდა — მონიშნეთ ტექსტი და დააკოპირეთ ხელით.',true)};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,legacy);else legacy();
+}
+
+// ---------- events ----------
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+  const a=el.dataset.act,i=a.indexOf(':'),k=a.slice(0,i),v=a.slice(i+1);
+  switch(k){
+    case 'V':{const m=MODAL_H?1:0;closeModal(true);go(v,m);break}
+    case 'L':openListing(v);break;
+    case 'B':openBuyer(v);break;
+    case 'X':navBack();break;
+    case 'T':if(COARSE())PENDING={code:v,t:Date.now(),left:false};break;   // tel: link proceeds to the dialer
+    case 'R':askCall(v);break;
+    case 'S':saveCall(+v,el);break;
+    case 'MX':closeModal();if(VIEW==='listings'&&!$('ov').classList.contains('show'))render();break;
+    case 'C':openCopy(v);break;
+    case 'CP':copyText(L(v));break;
+    case 'SH':{const l=L(v),t=clientText(l);if(t)navigator.share({title:l.title||l.code,text:t}).then(()=>closeModal()).catch(e=>{if(!e||e.name!=='AbortError')copyText(l)});break}
+    case 'RF':load(!!D);break;
+    case 'KY':useKey();break;
+    case 'TD':TODO_ALL=!TODO_ALL;render();break;
+    case 'FT':F.type=v;F.shown=24;render();break;
+    case 'FO':openFilters();break;
+    case 'FX':Object.assign(F,{q:'',type:'',region:'',status:'აქტიური',deal:'',sort:'new',shown:24});
+      if($('modal').classList.contains('show'))openFilters();render();break;
+    case 'FM':F.shown+=24;$('lres').innerHTML=listResults();break;
+    case 'BS':BF.status=v;render();break;
+    case 'DL':{const l=L(CUR.c);el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));$('desc').textContent=v==='ka'?l.descKa:l.descEn;break}
+    case 'GN':galTo(GAL.i+(+v));break;
+    case 'GT':galTo(+v);break;
+    case 'G':openViewer(+v);break;
+    case 'VN':{const s=$('vStrip');const n=GAL.ids.length;const j=(Math.round(s.scrollLeft/s.clientWidth)+(+v)+n)%n;s.scrollTo({left:j*s.clientWidth,behavior:'smooth'});break}
+  }
+});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){closeModal();if(VIEW==='listings'&&!$('ov').classList.contains('show'))render()}});
+let qT;
+document.addEventListener('input',e=>{
+  if(e.target.id==='fq'){F.q=e.target.value;F.shown=24;clearTimeout(qT);qT=setTimeout(()=>{$('lres').innerHTML=listResults()},180)}
+  if(e.target.id==='bq'){BF.q=e.target.value;clearTimeout(qT);qT=setTimeout(()=>{$('bres').innerHTML=buyerResults()},180)}
+});
+document.addEventListener('change',e=>{
+  const f=e.target.dataset&&e.target.dataset.f;
+  if(f&&f in F){F[f]=e.target.value;F.shown=24;const r=$('lres');if(r)r.innerHTML=listResults();const b=$('fbtn');if(b)b.innerHTML=fbtnHtml();fshow()}
+});
+document.addEventListener('keydown',e=>{
+  const vw=$('viewer').classList.contains('show');
+  if(e.key==='Escape'){
+    if(vw)navBack();
+    else if($('modal').classList.contains('show'))closeModal();
+    else if($('ov').classList.contains('show'))navBack();
+    return;
+  }
+  if(vw&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const s=$('vStrip');s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth,behavior:'smooth'})}
+});
+// After the dialer (touch devices only): ask for the result automatically. Stale data: reload quietly.
+document.addEventListener('visibilitychange',()=>{
+  if(document.visibilityState==='hidden'){if(PENDING){if(Date.now()-PENDING.t<30e3)PENDING.left=true;else PENDING=null}return}
+  if(PENDING&&PENDING.left&&D&&Date.now()-PENDING.t<PENDING_TTL){const c=PENDING.code;PENDING=null;setTimeout(()=>askCall(c,true),350)}
+  else if(PENDING&&Date.now()-PENDING.t>=PENDING_TTL)PENDING=null;
+  if(D&&(Date.now()-LOADED_AT>15*60e3||isoOf(new Date())!==LOAD_DAY))load(true);
+});
+
+$('icToday').innerHTML=IC.today;$('icList').innerHTML=IC.house;$('icBuy').innerHTML=IC.people;$('icMatch').innerHTML=IC.match;
+$('icBack').innerHTML=IC.back;$('icOv').innerHTML=IC.chart;
+$('refresh').innerHTML=IC.refresh;
+// ---------- personal link ----------
+function forgetKey(){KEY='';D=null;try{localStorage.removeItem(KEY_STORE)}catch(e){}askKey(true)}
+function askKey(bad){
+  $('view').innerHTML='<div class="errbox keybox"><h2>პირადი ბმული</h2>'+
+    '<div class="muted">'+(bad?'ეს ბმული აღარ მუშაობს. ':'')+'გახსენით დეშბორდი თქვენი პირადი ბმულით, ან ჩასვით ის აქ:</div>'+
+    '<input id="keyIn" class="keyin" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="პირადი ბმული">'+
+    '<button class="btn primary big" data-act="KY:">გახსნა</button><div class="sheet-err" id="keyErr"></div></div>';
+}
+function useKey(){
+  const k=keyFrom($('keyIn').value);
+  if(!k){const er=$('keyErr');er.textContent='ბმულში პირადი კოდი ვერ ვიპოვე. შეამოწმეთ და სცადეთ თავიდან.';er.style.display='block';return}
+  KEY=k;try{localStorage.setItem(KEY_STORE,k)}catch(e){}
+  load();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='keyIn')useKey()});
+
+if(KEY)load();else askKey(false);
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
