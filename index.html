@@ -297,6 +297,11 @@ dl.kv dd.tl{padding:0}
 .seg button{border:0;background:var(--surface);padding:0 16px;min-height:46px;cursor:pointer;color:var(--ink2);font-size:.88rem}
 .seg button.on{background:var(--accent);color:#fff}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.mapbox{position:relative;height:240px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--paper2)}
+.mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.map-tap{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;text-decoration:none}
+.map-tap span{display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line2);border-radius:var(--r);padding:8px 12px;font-size:.88rem;font-weight:500}
+.map-tap span svg{width:18px;height:18px}
 .note-c{display:block;font-size:.9rem;color:var(--ink2);background:var(--accent-soft);padding:8px 12px;margin-top:6px;border-radius:var(--r)}
 .match-buyer{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
 .match-buyer:last-child{border-bottom:0}
@@ -553,6 +558,7 @@ const IC = {
   filter: sv('<path d="M4 6h16M7 12h10M10 18h4"/>'),
   map: sv('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0C18.5 15 12 21 12 21z"/><circle cx="12" cy="10" r="2.3"/>'),
   folder: sv('<path d="M3.5 6.5a1 1 0 011-1h5l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1h-15a1 1 0 01-1-1z"/>'),
+  route: sv('<circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/><path d="M18 3.5l2.5 2.5L18 8.5"/>'),
   expand: sv('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
   cam: sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>'),
 };
@@ -896,6 +902,21 @@ function vOverview(){
 }
 
 // ---------- listing detail ----------
+// Location: satellite preview of the pin (coordinates come from the API, resolved from რუკის ბმული).
+// Tapping the preview or „მარშრუტი" opens Google Maps with the driving route from the phone's current location.
+function hasGeo(l){return typeof l.lat==='number'&&typeof l.lng==='number'}
+function routeUrl(l){return 'https://www.google.com/maps/dir/?api=1&destination='+l.lat+','+l.lng+'&travelmode=driving'}
+function locationHtml(l){
+  const link=safeUrl(l.map);
+  if(!hasGeo(l))return link?'<div class="dsec"><h2>მდებარეობა</h2><div class="links"><a class="btn" target="_blank" rel="noopener" href="'+esc(link)+'">'+IC.map+'რუკა</a></div></div>':'';
+  const ll=l.lat+','+l.lng, route=esc(routeUrl(l));
+  const pin=esc(link||'https://www.google.com/maps/search/?api=1&query='+ll);
+  return '<div class="dsec"><h2>მდებარეობა</h2>'+
+    '<div class="mapbox"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title="რუკა" src="'+esc('https://maps.google.com/maps?q='+ll+'&t=k&z=16&hl=ka&output=embed')+'"></iframe>'+
+      '<a class="map-tap" target="_blank" rel="noopener" href="'+route+'" aria-label="მარშრუტი Google Maps-ში"><span>'+IC.route+'მარშრუტი</span></a></div>'+
+    '<div class="links"><a class="btn primary" target="_blank" rel="noopener" href="'+route+'">'+IC.route+'მარშრუტი</a>'+
+      '<a class="btn" target="_blank" rel="noopener" href="'+pin+'">'+IC.map+'რუკაზე ნახვა</a></div></div>';
+}
 function pubMsg(){return D.who==='ირაკლი'?'ობიექტი საჯარო არ არის. გასაგზავნად ცხრილში მონიშნეთ „საჯარო".':'ობიექტი საჯარო არ არის. გასაგზავნად ირაკლიმ ცხრილში „საჯარო" უნდა მონიშნოს.'}
 function openListing(code,noPush){
   const l=L(code);if(!l)return;
@@ -933,9 +954,9 @@ function openListing(code,noPush){
        :'<div class="empty">აქტიური მყიდველებიდან ამ ობიექტს ჯერ არავინ ერგება.</div>')+'</div>'+
     ((l.descKa||l.descEn)?'<div class="dsec"><h2>აღწერა</h2>'+(l.descKa&&l.descEn?'<div class="seg"><button class="on" data-act="DL:ka">ქართული</button><button data-act="DL:en">ინგლისური</button></div>':'')+
       '<div class="desc" id="desc">'+esc(l.descKa||l.descEn)+'</div></div>':'')+
+    locationHtml(l)+
     '<div class="dsec"><h2>დეტალები</h2><dl class="kv">'+kv.map(r=>'<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>').join('')+'</dl>'+
-      ((safeMap||safeFolder)?'<div class="links">'+(safeMap?'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeMap)+'">'+IC.map+'რუკა</a>':'')+
-      (safeFolder?'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeFolder)+'">'+IC.folder+'ფოტოების საქაღალდე</a>':'')+'</div>':'')+'</div>'+
+      (safeFolder?'<div class="links"><a class="btn" target="_blank" rel="noopener" href="'+esc(safeFolder)+'">'+IC.folder+'ფოტოების საქაღალდე</a></div>':'')+'</div>'+
     (l.notes?'<div class="dsec"><h2>შენიშვნები</h2><div class="desc">'+linkify(l.notes)+'</div></div>':'');
   $('ovBody').innerHTML='<div class="dt"><div class="dt-gal">'+gal+'</div><div class="dt-side">'+side+'</div><div class="dt-main">'+main+'</div></div>';
   const st=$('galStrip');if(st)st.addEventListener('scroll',()=>{const i=Math.round(st.scrollLeft/st.clientWidth);if(i!==GAL.i)galMark(i)},{passive:true});
