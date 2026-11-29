@@ -1154,7 +1154,7 @@ document.addEventListener('click',e=>{
     case 'C':openCopy(v);break;
     case 'CP':copyText(L(v));break;
     case 'SH':{const l=L(v),t=clientText(l);if(t)navigator.share({title:l.title||l.code,text:t}).then(()=>closeModal()).catch(e=>{if(!e||e.name!=='AbortError')copyText(l)});break}
-    case 'RF':load(!!D);break;
+    case 'RF':load(!!D);checkVersion();break;
     case 'KY':useKey();break;
     case 'TD':TODO_ALL=!TODO_ALL;render();break;
     case 'FT':F.type=v;F.shown=24;render();break;
@@ -1196,7 +1196,25 @@ document.addEventListener('visibilitychange',()=>{
   if(PENDING&&PENDING.left&&D&&Date.now()-PENDING.t<PENDING_TTL){const c=PENDING.code;PENDING=null;setTimeout(()=>askCall(c,true),350)}
   else if(PENDING&&Date.now()-PENDING.t>=PENDING_TTL)PENDING=null;
   if(D&&(Date.now()-LOADED_AT>15*60e3||isoOf(new Date())!==LOAD_DAY))load(true);
+  checkVersion();
 });
+
+// ---------- app version: reload itself when a newer copy is published ----------
+// A phone (above all an installed iPhone app) keeps the open page for days, and the refresh button reloads only
+// data. scripts/publish-web.sh stamps APP_VERSION in the published copy and writes version.json beside it.
+const APP_VERSION = '6030385feb';
+const RELOAD_TRY = 'shenisakhli.reloadTry';
+function checkVersion(){
+  if(APP_VERSION==='dev')return;   // local preview
+  fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    const v=j&&j.v;
+    if(!v||v===APP_VERSION)return;
+    // never interrupt: an open listing/buyer page, photo viewer, bottom sheet or a call waiting for its result
+    if(PENDING||MODAL_H||$('ov').classList.contains('show')||$('viewer').classList.contains('show'))return;
+    try{if(sessionStorage.getItem(RELOAD_TRY)===v)return;sessionStorage.setItem(RELOAD_TRY,v)}catch(e){return}   // once per version: no loop if the server still has the old page
+    location.replace(location.pathname+'?v='+encodeURIComponent(v));   // new address: skips the cached old page
+  }).catch(()=>{});
+}
 
 $('icToday').innerHTML=IC.today;$('icList').innerHTML=IC.house;$('icBuy').innerHTML=IC.people;$('icMatch').innerHTML=IC.match;
 $('icBack').innerHTML=IC.back;$('icOv').innerHTML=IC.chart;
@@ -1218,6 +1236,7 @@ function useKey(){
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='keyIn')useKey()});
 
 if(KEY)load();else askKey(false);
+checkVersion();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
