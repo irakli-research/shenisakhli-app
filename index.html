@@ -300,6 +300,7 @@ dl.kv dd.tl{padding:0}
 .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .box.loc .links{margin-top:10px}
 .box.loc .btn{flex:1 1 auto;justify-content:center;min-height:48px;padding:0 14px}
+.box.loc .cad-note{color:var(--ink2);font-size:.9rem;margin-top:8px;line-height:1.45}
 .mapbox{position:relative;height:220px;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--paper2)}
 .mapbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
 .map-tap{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;padding:10px;text-decoration:none}
@@ -563,6 +564,7 @@ const IC = {
   folder: sv('<path d="M3.5 6.5a1 1 0 011-1h5l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1h-15a1 1 0 01-1-1z"/>'),
   route: sv('<circle cx="6" cy="18" r="2.2"/><path d="M8.2 18H15a3 3 0 000-6H9a3 3 0 010-6h6.5"/><path d="M18 3.5l2.5 2.5L18 8.5"/>'),
   expand: sv('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
+  parcel: sv('<path d="M4 7.5L10 4l10 3.5-1.5 12L6 18z"/><path d="M10 4l-1 14.5"/>'),
   cam: sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>'),
 };
 
@@ -912,16 +914,33 @@ addEventListener('resize',fitSide);
 // Tapping the preview or „მარშრუტი" opens Google Maps with the driving route from the phone's current location.
 function hasGeo(l){return typeof l.lat==='number'&&typeof l.lng==='number'}
 function routeUrl(l){return 'https://www.google.com/maps/dir/?api=1&destination='+l.lat+','+l.lng+'&travelmode=driving'}
+// „საჯარო რეესტრი": maps.gov.ge has no address that runs a search and its search API refuses other sites,
+// so the button is a plain link to the map that also copies the cadastral code; dad pastes it into the search box.
+// It must stay a real <a target=_blank>: opening the tab from script after the async copy would be blocked as a pop-up.
+const NAPR_URL='https://maps.gov.ge/map/portal';
+function cadHtml(l){
+  return l.cadastral?'<a class="btn" target="_blank" rel="noopener" href="'+NAPR_URL+'" data-act="CAD:'+esc(l.code)+'">'+IC.parcel+'საჯარო რეესტრი</a>':'';
+}
+function cadNote(l){return l.cadastral?'<div class="cad-note">„საჯარო რეესტრი" საკადასტრო კოდს დააკოპირებს — maps.gov.ge-ზე ჩასვით საძიებო ველში.</div>':''}
+function copyCad(code){
+  const l=L(code),c=l&&String(l.cadastral||'').trim();if(!c)return;
+  const ok=()=>toast('საკადასტრო კოდი დაკოპირდა — ჩასვით საძიებო ველში.');
+  const fail=()=>toast('კოდი ვერ დაკოპირდა. ჩაწერეთ ხელით: '+c,true);
+  const legacy=()=>{const ta=document.createElement('textarea');ta.value=c;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,c.length);let done=false;try{done=document.execCommand('copy')}catch(e){}ta.remove();done?ok():fail()};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c).then(ok,legacy);else legacy();
+}
 function locationHtml(l){
   const link=safeUrl(l.map);
-  if(!hasGeo(l))return link?'<div class="box loc"><h3>მდებარეობა</h3><div class="links"><a class="btn" target="_blank" rel="noopener" href="'+esc(link)+'">'+IC.map+'რუკა</a></div></div>':'';
+  if(!hasGeo(l))return link||l.cadastral?'<div class="box loc"><h3>მდებარეობა</h3><div class="links">'+
+    (link?'<a class="btn" target="_blank" rel="noopener" href="'+esc(link)+'">'+IC.map+'რუკა</a>':'')+cadHtml(l)+'</div>'+cadNote(l)+'</div>':'';
   const ll=l.lat+','+l.lng, route=esc(routeUrl(l));
   const pin=esc(link||'https://www.google.com/maps/search/?api=1&query='+ll);
   return '<div class="box loc"><h3>მდებარეობა</h3>'+
     '<div class="mapbox"><iframe loading="lazy" tabindex="-1" aria-hidden="true" title="რუკა" src="'+esc('https://maps.google.com/maps?q='+ll+'&t=k&z=16&hl=ka&output=embed')+'"></iframe>'+
       '<a class="map-tap" target="_blank" rel="noopener" href="'+route+'" aria-label="მარშრუტი Google Maps-ში"><span>'+IC.route+'მარშრუტი</span></a></div>'+
     '<div class="links"><a class="btn primary" target="_blank" rel="noopener" href="'+route+'">'+IC.route+'მარშრუტი</a>'+
-      '<a class="btn" target="_blank" rel="noopener" href="'+pin+'">'+IC.map+'რუკაზე ნახვა</a></div></div>';
+      '<a class="btn" target="_blank" rel="noopener" href="'+pin+'">'+IC.map+'რუკაზე ნახვა</a>'+cadHtml(l)+'</div>'+cadNote(l)+'</div>';
 }
 function pubMsg(){return D.who==='ირაკლი'?'ობიექტი საჯარო არ არის. გასაგზავნად ცხრილში მონიშნეთ „საჯარო".':'ობიექტი საჯარო არ არის. გასაგზავნად ირაკლიმ ცხრილში „საჯარო" უნდა მონიშნოს.'}
 function openListing(code,noPush){
@@ -1154,6 +1173,7 @@ document.addEventListener('click',e=>{
     case 'B':openBuyer(v);break;
     case 'X':navBack();break;
     case 'T':if(COARSE())PENDING={code:v,t:Date.now(),left:false};break;   // tel: link proceeds to the dialer
+    case 'CAD':copyCad(v);break;   // the link itself goes on to open maps.gov.ge
     case 'R':askCall(v);break;
     case 'S':saveCall(+v,el);break;
     case 'MX':closeModal();if(VIEW==='listings'&&!$('ov').classList.contains('show'))render();break;
@@ -1208,7 +1228,7 @@ document.addEventListener('visibilitychange',()=>{
 // ---------- app version: reload itself when a newer copy is published ----------
 // A phone (above all an installed iPhone app) keeps the open page for days, and the refresh button reloads only
 // data. scripts/publish-web.sh stamps APP_VERSION in the published copy and writes version.json beside it.
-const APP_VERSION = 'e61edf2595';
+const APP_VERSION = 'dc3e203e2e';
 const RELOAD_TRY = 'shenisakhli.reloadTry';
 function checkVersion(){
   if(APP_VERSION==='dev')return;   // local preview
