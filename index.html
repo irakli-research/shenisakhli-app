@@ -47,6 +47,8 @@ svg{flex:none}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:0 12px;cursor:pointer;color:var(--muted);font-weight:500;font-size:.94rem;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .tabs button:hover{color:var(--ink)}
 .tabs button.on{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button[data-v=more]{gap:4px}.tabs button[data-v=more] svg{width:16px;height:16px}
+#icMoreT{display:flex}
 .cnt{min-width:22px;height:22px;padding:0 6px;border-radius:var(--r);background:var(--bad);color:#fff;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .cnt:empty{display:none}
 .hright{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem}
@@ -270,6 +272,23 @@ select{height:48px;padding:0 12px;font-family:inherit;font-size:.94rem;border:1p
 .box h3{font-size:1.02rem;margin-bottom:8px}
 .box .who{font-size:1.02rem;font-weight:500;margin-bottom:12px}
 .box .btn{justify-content:flex-start;min-height:60px}
+
+/* ---------- materials (documents + links) ---------- */
+.mat{max-width:820px}
+.mat .block{margin-bottom:40px}
+.mlist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.mi{display:grid;grid-template-columns:48px minmax(0,1fr);gap:4px 16px;padding:18px 20px}
+.mi+.mi{border-top:1px solid var(--line)}
+.mi-ic{width:48px;height:48px;border:1px solid var(--line2);border-radius:var(--r);background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.mi-ic svg{width:24px;height:24px}
+.mi-t{font-weight:600;font-size:1.02rem;line-height:1.35;overflow-wrap:anywhere}
+.mi-s{color:var(--muted);font-size:.86rem;margin-top:3px}
+.mi-acts{grid-column:2;display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.docv{max-width:860px;margin:0 auto}
+.doc-acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.doc-pages canvas{display:block;width:100%;height:auto;background:#fff;border:1px solid var(--line);margin:0 0 14px}
+.doc-load{padding:70px 20px;text-align:center;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.doc-load .btn{margin-top:16px}
 .cpy{margin-top:12px}
 .pubnote{font-size:.86rem;color:#7A4A22;background:var(--warn-soft);padding:8px 12px;margin-top:8px;border-radius:var(--r);line-height:1.4}
 .gal{position:relative;background:var(--paper2);border:1px solid var(--line)}
@@ -333,6 +352,7 @@ dl.kv dd.tl{padding:0}
 .opt:hover{border-color:var(--ink2)}
 .opt .l{font-weight:600;font-size:1.02rem}
 .opt .s{font-size:.86rem;color:var(--muted)}
+.opt.on{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent)}
 .opt[disabled]{opacity:.5;cursor:default}
 .sheet-err{color:var(--bad);background:var(--bad-soft);padding:10px 14px;margin:8px 0;font-size:.92rem;display:none}
 .sheet .cancel{display:block;margin:10px auto 0}
@@ -398,7 +418,7 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:no
   .bp{font-size:.7rem;margin-top:3px}
   .bs,.tabs,.hdate{display:none}
   .hright{gap:4px}
-  .hov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:0 6px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:var(--ink2);font-size:.66rem;font-weight:500;line-height:1.1}
+  .hov{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;min-width:54px;padding:0 6px;background:none;border:0;border-bottom:2px solid transparent;cursor:pointer;color:var(--ink2);font-size:.66rem;font-weight:500;line-height:1.1}
   .hov svg{width:20px;height:20px}
   .hov.on{color:var(--accent);border-bottom-color:var(--accent)}
   .refresh{border:0;padding:0 4px;gap:6px;color:var(--ink2)}
@@ -452,6 +472,15 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:no
   .kpi:nth-child(n+3){border-top:1px solid var(--line)}
   .two{grid-template-columns:minmax(0,1fr)}
   .v-nav{display:none}
+  .mi{padding:16px 14px;gap:4px 14px}
+  .mi-acts{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:14px}
+  .mi-acts .btn{min-width:0;padding:0 10px}
+  .mi-acts .mi-open,.mi-acts .btn:only-child{grid-column:1/-1}
+  .doc-acts{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--surface);border-top:1px solid var(--line2);padding:10px 16px calc(10px + var(--safe));margin:0}
+  .doc-acts .btn{min-height:52px;min-width:0;padding:0 10px}
+  .doc-pages{padding:12px 10px 0}
+  .doc-pages canvas{margin-bottom:10px}
+  .doc-load{margin:0 6px}
   .toast{bottom:calc(var(--tabbar) + 16px + var(--safe))}
   table.t th,table.t td{padding:10px 12px}
   dl.kv{grid-template-columns:minmax(110px,auto) minmax(0,1fr)}
@@ -469,10 +498,10 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:no
     <button data-act="V:listings" data-v="listings">ობიექტები</button>
     <button data-act="V:buyers" data-v="buyers">მყიდველები</button>
     <button data-act="V:matches" data-v="matches">შესაბამისობები</button>
-    <button data-act="V:overview" data-v="overview">მიმოხილვა</button>
+    <button data-act="MO:" data-v="more" aria-haspopup="dialog">მეტი<span id="icMoreT"></span></button>
   </nav>
   <div class="hright">
-    <button class="hov" data-act="V:overview" data-v="overview" id="hov"><span id="icOv"></span>მიმოხილვა</button>
+    <button class="hov" data-act="MO:" data-v="more" id="hov" aria-haspopup="dialog"><span id="icMore"></span>მეტი</button>
     <div class="hdate" id="hdate"></div>
     <button class="refresh" id="refresh" data-act="RF:" title="მონაცემების განახლება" aria-label="განახლება"></button>
   </div>
@@ -566,6 +595,15 @@ const IC = {
   expand: sv('<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>'),
   parcel: sv('<path d="M4 7.5L10 4l10 3.5-1.5 12L6 18z"/><path d="M10 4l-1 14.5"/>'),
   cam: sv('<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.3"/>'),
+  menu: sv('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  down2: sv('<path d="M7 10l5 5 5-5"/>'),
+  doc: sv('<path d="M6 3.5h8.5l3.5 3.5v13.5H6z"/><path d="M14 3.5V7.5h4"/><path d="M9 12h6M9 15.5h6"/>'),
+  down: sv('<path d="M12 4v11.5"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>'),
+  ext: sv('<path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/>'),
+  fb: sv('<path d="M13.5 21v-7.5H16l.5-3.2h-3V8.6c0-.9.3-1.6 1.6-1.6H16.6V4.2a20 20 0 00-2.5-.2c-2.5 0-4.1 1.5-4.1 4.3v2H7.5v3.2H10V21"/>'),
+  ig: sv('<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.9 7.1h.01" stroke-width="2.4"/>'),
+  form: sv('<rect x="5" y="3.5" width="14" height="17" rx="1"/><path d="M8.5 8.5l1.2 1.2 2-2M13.5 9h2M8.5 13.5l1.2 1.2 2-2M13.5 14h2"/>'),
+  globe: sv('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.5 3.5 5.4 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.4-3.5-8.5s1.1-6 3.5-8.5z"/>'),
 };
 
 // ---------- utils ----------
@@ -680,14 +718,14 @@ function header(){
 }
 function go(v,extra){
   VIEW=v;
-  document.querySelectorAll('#tabs button,#tabbar button,#hov').forEach(x=>{const on=x.dataset.v===v;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+  document.querySelectorAll('#tabs button,#tabbar button,.hov').forEach(x=>{const on=x.dataset.v===v||(x.dataset.v==='more'&&MORE.includes(v));x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
   if($('ov').classList.contains('show'))closeAll(extra);
   else if(extra){SKIP++;try{HIST.go(-1)}catch(e){SKIP--}}
   render();window.scrollTo(0,0);
 }
 function render(){
   if(!D)return;
-  $('view').innerHTML={today:vToday,listings:vListings,buyers:vBuyers,matches:vMatches,overview:vOverview}[VIEW]();
+  $('view').innerHTML={today:vToday,listings:vListings,buyers:vBuyers,matches:vMatches,overview:vOverview,materials:vMaterials}[VIEW]();
   header();
 }
 
@@ -906,6 +944,117 @@ function vOverview(){
     '<p class="muted" style="font-size:.85rem">ქირავდება-ობიექტები 1 მ²-ის საშუალო ფასში არ შედის.</p>';
 }
 
+// ---------- materials: documents and links (edit these two lists to add more) ----------
+// Documents live in web/docs/ (the public app repo): only blank templates, never filled-in contracts or personal data.
+const DOCS = [
+  {id: 'contract', file: 'docs/contract.pdf', name: 'სამაკლერო-ხელშეკრულება-შენი-სახლი.pdf',
+   title: 'სამაკლერო მომსახურების ხელშეკრულება', sub: 'მესაკუთრესთან · ქონების გაყიდვა ან გაქირავება · 3 გვერდი, შესავსები PDF'},
+];
+const LINKS = [
+  {t: 'Facebook', s: '„შენი სახლი" — Facebook-ის გვერდი', u: 'https://www.facebook.com/profile.php?id=61596727432713', ic: 'fb', share: true},
+  {t: 'Instagram', s: 'nugzar_kavtaradze', u: 'https://www.instagram.com/nugzar_kavtaradze/', ic: 'ig', share: true},
+  {t: 'მყიდველის კითხვარი', s: 'გაუგზავნეთ მყიდველს — პასუხი ავტომატურად ჩაიწერება', u: 'https://forms.gle/B9WFaPN2fHLisHcN8', ic: 'form', share: true},
+  {t: 'myhome.ge — ჩემი განცხადებები', s: 'იხსნება თქვენი ანგარიშით', u: 'https://statements.myhome.ge/ka/user-profile/my-statements', ic: 'globe'},
+  {t: 'ss.ge — ჩემი განცხადებები', s: 'იხსნება თქვენი ანგარიშით', u: 'https://home.ss.ge/ka/user/my-applications', ic: 'globe'},
+];
+function DOC(id){return DOCS.find(d=>d.id===id)}
+// „მეტი": the header has no room for more tabs (phone and laptop), so the less used pages open from this sheet
+const MORE = ['overview', 'materials'];
+function openMore(){
+  ASK=null;
+  const o=(v,l,sub)=>'<button class="opt'+(VIEW===v?' on':'')+'" data-act="V:'+v+'"><span class="l">'+l+'</span><span class="s">'+sub+'</span></button>';
+  $('sheet').innerHTML='<div class="ey">მეტი</div><div class="opts">'+
+    o('overview','მიმოხილვა','ციფრები, 1 მ²-ის ფასი რეგიონებით')+
+    o('materials','მასალები','ხელშეკრულება, Facebook, Instagram, კითხვარი')+'</div>'+
+    '<button class="link cancel" data-act="MX:">დახურვა</button>';
+  openModal();
+}
+function docBtns(d,withOpen){
+  return (withOpen?'<button class="btn primary mi-open" data-act="DO:'+esc(d.id)+'">'+IC.doc+'გახსნა</button>':'')+
+    '<button class="btn'+(withOpen?'':' primary')+'" data-act="DS:'+esc(d.id)+'">'+IC.share+'გაზიარება</button>'+
+    '<a class="btn" href="'+esc(d.file)+'" download="'+esc(d.name)+'">'+IC.down+'ჩამოტვირთვა</a>';
+}
+function vMaterials(){
+  DOCS.forEach(d=>prefetchDoc(d).catch(()=>{}));   // ready in memory, so „გაზიარება" can hand the file over at once
+  const row=(ic,t,sub,acts)=>'<div class="mi"><div class="mi-ic">'+ic+'</div><div><div class="mi-t">'+esc(t)+'</div><div class="mi-s">'+esc(sub)+'</div></div><div class="mi-acts">'+acts+'</div></div>';
+  return '<div class="mat"><h1 class="page-h">მასალები</h1>'+
+    '<section class="block"><div class="sec-h"><h2>დოკუმენტები</h2></div><div class="mlist">'+
+      DOCS.map(d=>row(IC.doc,d.title,d.sub,docBtns(d,true))).join('')+'</div></section>'+
+    '<section class="block"><div class="sec-h"><h2>ბმულები</h2></div><div class="mlist">'+
+      LINKS.map((x,i)=>row(IC[x.ic]||IC.globe,x.t,x.s,'<a class="btn" target="_blank" rel="noopener" href="'+esc(safeUrl(x.u))+'">'+IC.ext+'გახსნა</a>'+
+        (x.share?'<button class="btn" data-act="LS:'+i+'">'+IC.share+'გაზიარება</button>':''))).join('')+'</div></section></div>';
+}
+
+// Sharing a document hands over the PDF file itself (WhatsApp, Viber, mail). The file is fetched in advance:
+// a phone allows the share sheet only right after a tap, so there is no time to download it then.
+const DOCF = {}, DOCP = {};
+function prefetchDoc(d){
+  if(!DOCP[d.id])DOCP[d.id]=fetch(d.file).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob()})
+    .then(b=>DOCF[d.id]=new File([b],d.name,{type:'application/pdf'})).catch(e=>{delete DOCP[d.id];throw e});
+  return DOCP[d.id];
+}
+function shareDoc(id){
+  const d=DOC(id);if(!d)return;
+  const link=()=>shareLink(d.title,new URL(d.file,location.href).href);
+  const send=f=>navigator.share({files:[f],title:d.title}).catch(e=>{
+    if(e&&e.name==='AbortError')return;
+    if(e&&e.name==='NotAllowedError'){toast('ფაილი მზადაა — კიდევ ერთხელ დააჭირეთ „გაზიარებას".');return}
+    link()});
+  const canFile=f=>{try{return !!(navigator.canShare&&navigator.canShare({files:[f]}))}catch(e){return false}};
+  const f=DOCF[id];
+  if(f){canFile(f)?send(f):link();return}
+  if(!navigator.canShare){link();return}
+  prefetchDoc(d).then(f=>canFile(f)?send(f):link(),link);
+}
+function shareLink(title,url){
+  const copy=()=>{
+    const ok=()=>toast('ბმული დაკოპირდა. ჩასვით Viber-ში ან WhatsApp-ში.');
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,()=>toast(url));else toast(url);
+  };
+  if(navigator.share)navigator.share({title,url}).catch(e=>{if(!e||e.name!=='AbortError')copy()});else copy();
+}
+
+// ---------- document viewer: pages drawn with PDF.js (Android Chrome can't show a PDF inside a page) ----------
+const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let PJ = null, DOCRUN = 0;
+function pdfLib(){
+  if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
+  return PJ||(PJ=new Promise((ok,no)=>{
+    const sc=document.createElement('script');sc.src=PDFJS+'pdf.min.js';
+    sc.onload=()=>{if(!window.pdfjsLib){PJ=null;no(new Error('pdf.js'));return}pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';ok(pdfjsLib)};
+    sc.onerror=()=>{PJ=null;sc.remove();no(new Error('pdf.js'))};
+    document.head.appendChild(sc);
+  }));
+}
+function openDoc(id,noPush){
+  const d=DOC(id);if(!d)return;
+  CUR={d:'P',c:id};
+  $('ovTitle').textContent=d.title;
+  $('ovBody').innerHTML='<div class="docv"><div class="doc-acts">'+docBtns(d,false)+'</div><div class="doc-pages" id="docPages"><div class="doc-load">იტვირთება…</div></div></div>';
+  showOv(noPush);
+  prefetchDoc(d).catch(()=>{});
+  drawDoc(d);
+}
+function drawDoc(d){
+  const run=++DOCRUN, box=$('docPages');
+  const alive=()=>run===DOCRUN&&CUR&&CUR.d==='P'&&CUR.c===d.id&&document.body.contains(box);
+  const fail=()=>{if(alive())box.innerHTML='<div class="doc-load">დოკუმენტი ვერ ჩაიტვირთა. შეამოწმეთ ინტერნეტი.<br>'+
+    '<a class="btn" target="_blank" rel="noopener" href="'+esc(d.file)+'">'+IC.ext+'ბრაუზერში გახსნა</a></div>'};
+  pdfLib().then(lib=>lib.getDocument({url:d.file}).promise.then(async pdf=>{
+    if(!alive())return;
+    const W=box.clientWidth||600, dpr=Math.min(3,(window.devicePixelRatio||1)*1.5);   // extra sharpness for pinch-zoom
+    for(let i=1;i<=pdf.numPages;i++){
+      const pg=await pdf.getPage(i);if(!alive())return;
+      const vp=pg.getViewport({scale:W/pg.getViewport({scale:1}).width*dpr});
+      const cv=document.createElement('canvas');cv.width=Math.floor(vp.width);cv.height=Math.floor(vp.height);
+      cv.setAttribute('aria-label','გვერდი '+i+' / '+pdf.numPages);
+      if(i===1)box.innerHTML='';
+      box.appendChild(cv);
+      await pg.render({canvasContext:cv.getContext('2d'),viewport:vp,annotationMode:lib.AnnotationMode.ENABLE}).promise;
+    }
+  })).catch(fail);
+}
+
 // ---------- listing detail ----------
 // Desktop: the side column (price, map, owner) stays in view while scrolling — only when it fits on the screen.
 function fitSide(){const d=document.querySelector('#ovBody .dt-side');if(d){d.classList.remove('free');d.classList.toggle('free',d.offsetHeight>innerHeight-100)}}
@@ -1053,13 +1202,13 @@ function showOv(noPush){
   o.classList.add('show');if(!noPush||!was)o.scrollTop=0;document.body.style.overflow='hidden';
   if(!noPush){NAV.push({d:CUR.d,c:CUR.c});try{HIST.push({d:CUR.d,c:CUR.c},null,CUR.d+'-'+CUR.c)}catch(e){}}
 }
-function reopen(){const t=$('ov').scrollTop;CUR.d==='L'?openListing(CUR.c,true):openBuyer(CUR.c,true);$('ov').scrollTop=t}
+function reopen(){if(CUR.d==='P')return;const t=$('ov').scrollTop;CUR.d==='L'?openListing(CUR.c,true):openBuyer(CUR.c,true);$('ov').scrollTop=t}   // a document page needs no data refresh
 function hideOv(){NAV.length=0;$('ov').classList.remove('show');document.body.style.overflow='';CUR=null;render()}
 function applyPop(popped){
   if(popped&&popped.d==='V'){closeViewer();return}
   const t=NAV[NAV.length-1];
   if(!t){hideOv();return}
-  if(t.d==='L')openListing(t.c,true);else openBuyer(t.c,true);
+  if(t.d==='L')openListing(t.c,true);else if(t.d==='P')openDoc(t.c,true);else openBuyer(t.c,true);
   $('ov').scrollTop=t.y||0;
 }
 function navBack(){   // one level: viewer -> listing -> previous page -> home
@@ -1181,6 +1330,10 @@ document.addEventListener('click',e=>{
     case 'CP':copyText(L(v));break;
     case 'SH':{const l=L(v),t=clientText(l);if(t)navigator.share({title:l.title||l.code,text:t}).then(()=>closeModal()).catch(e=>{if(!e||e.name!=='AbortError')copyText(l)});break}
     case 'RF':load(!!D);checkVersion();break;
+    case 'MO':openMore();break;
+    case 'DO':openDoc(v);break;
+    case 'DS':shareDoc(v);break;
+    case 'LS':{const x=LINKS[+v];if(x)shareLink(x.t,x.u);break}
     case 'KY':useKey();break;
     case 'TD':TODO_ALL=!TODO_ALL;render();break;
     case 'FT':F.type=v;F.shown=24;render();break;
@@ -1228,7 +1381,7 @@ document.addEventListener('visibilitychange',()=>{
 // ---------- app version: reload itself when a newer copy is published ----------
 // A phone (above all an installed iPhone app) keeps the open page for days, and the refresh button reloads only
 // data. scripts/publish-web.sh stamps APP_VERSION in the published copy and writes version.json beside it.
-const APP_VERSION = 'dc3e203e2e';
+const APP_VERSION = '79f83273df';
 const RELOAD_TRY = 'shenisakhli.reloadTry';
 function checkVersion(){
   if(APP_VERSION==='dev')return;   // local preview
@@ -1250,7 +1403,7 @@ function checkVersion(){
 }
 
 $('icToday').innerHTML=IC.today;$('icList').innerHTML=IC.house;$('icBuy').innerHTML=IC.people;$('icMatch').innerHTML=IC.match;
-$('icBack').innerHTML=IC.back;$('icOv').innerHTML=IC.chart;
+$('icBack').innerHTML=IC.back;$('icMore').innerHTML=IC.menu;$('icMoreT').innerHTML=IC.down2;
 $('refresh').innerHTML=IC.refresh;
 // ---------- personal link ----------
 function forgetKey(){KEY='';D=null;try{localStorage.removeItem(KEY_STORE)}catch(e){}askKey(true)}
