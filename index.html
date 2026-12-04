@@ -124,6 +124,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
 .hello .sub span{display:inline-flex;align-items:center;gap:7px}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
 .dot.over{background:var(--bad)} .dot.today{background:var(--accent)} .dot.new{background:var(--gold)} .dot.done{background:var(--ok)}
+.dot.owner{background:#6E5530;border-radius:1px}
 .prog{height:4px;background:var(--paper2);margin-top:14px;position:relative}
 .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--ok)}
 
@@ -131,6 +132,17 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
 .call.k-over{border-left-color:var(--bad)} .call.k-today{border-left-color:var(--accent)} .call.k-new{border-left-color:var(--gold)}
 .call-top{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
 .call-top .last{color:var(--muted);font-size:.88rem}
+.call-tags{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* who to call: owner of a listing or a buyer — solid labels so dad sees it at a glance */
+.role{display:inline-flex;align-items:center;font-size:.8rem;font-weight:700;letter-spacing:.02em;line-height:1.2;padding:5px 10px;border-radius:var(--r);color:#fff;white-space:nowrap}
+.role.owner{background:#6E5530} .role.buyer{background:var(--accent)}
+.call-obj{color:var(--ink2);font-size:.97rem}
+.call-why{margin-top:12px;background:var(--gold-soft);border-left:3px solid var(--gold);padding:10px 14px;font-size:1.02rem;line-height:1.45;color:var(--ink);overflow-wrap:anywhere}
+.call-why span{display:block;font-size:.8rem;font-weight:600;color:#6E5530;margin-bottom:2px}
+.done-row.up{flex-direction:column;align-items:flex-start;justify-content:center;gap:4px}
+.done-row.up .r{text-align:left;color:var(--ink2)}
+.up-l{display:flex;align-items:center;gap:10px;min-width:0;max-width:100%}
+.up-l b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .call-name{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;margin:6px 0 0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:1.35rem;font-weight:600;line-height:1.3;min-height:46px}
 .call-name svg{color:var(--muted);width:18px;height:18px}
 .call-wants{color:var(--ink2);font-size:.97rem}
@@ -272,6 +284,9 @@ select{height:48px;padding:0 12px;font-family:inherit;font-size:.94rem;border:1p
 .box h3{font-size:1.02rem;margin-bottom:8px}
 .box .who{font-size:1.02rem;font-weight:500;margin-bottom:12px}
 .box .btn{justify-content:flex-start;min-height:60px}
+.box .ocall{margin-bottom:12px}
+.box .ocall .call-why{margin-top:8px}
+.box .ocall-btn{margin-top:10px;justify-content:center;min-height:48px}
 
 /* ---------- materials (documents + links) ---------- */
 .mat{max-width:820px}
@@ -660,7 +675,9 @@ function budget(b){
   return 'ბიუჯეტი უცნობია';
 }
 function wants(b){return [(b.types||[]).join(', ')||'ნებისმიერი ტიპი', (b.regions||[]).join(', ')||'ნებისმიერი რეგიონი', budget(b)].join('  ·  ')}
-function results(){return (D.callResults||[]).map(r=>typeof r==='string'?{label:r,days:CALL_DAYS[r]}:{label:r.label,days:r.days!=null?r.days:CALL_DAYS[r.label]})}
+function isOwnerCode(c){return /^YH-/.test(String(c||''))}
+function ownerResults(){return D.ownerResults||[{label:'შესრულდა',days:null},{label:'არ უპასუხა',days:1}]}
+function results(own){if(own)return ownerResults();return (D.callResults||[]).map(r=>typeof r==='string'?{label:r,days:CALL_DAYS[r]}:{label:r.label,days:r.days!=null?r.days:CALL_DAYS[r.label]})}
 function matchesFor(b){return D.matches.filter(m=>m.buyer===b.code&&L(m.listing)).sort((x,y)=>own(x).length-own(y).length||((L(y.listing).added||'')>(L(x.listing).added||'')?1:-1))}
 function matchesOf(l){return D.matches.filter(m=>m.listing===l.code&&B(m.buyer))}
 function own(m){return (m.check||[]).filter(c=>!/^(აუცილებელი|მიუღებელი):/.test(c))}   // listing-specific checks only
@@ -697,7 +714,7 @@ function load(silent){
   const started=Date.now();
   server().withSuccessHandler(d=>{
     D=d;
-    Object.keys(PATCH).forEach(c=>{const p=PATCH[c],b=B(c);if(p.t<started||!b)delete PATCH[c];else Object.assign(b,p.v)});LOADED_AT=Date.now();LOAD_DAY=isoOf(new Date());
+    Object.keys(PATCH).forEach(c=>{const p=PATCH[c],b=isOwnerCode(c)?L(c):B(c);if(p.t<started||!b)delete PATCH[c];else Object.assign(b,p.v)});LOADED_AT=Date.now();LOAD_DAY=isoOf(new Date());
     const now=new Date();LOAD_HM=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
     $('refresh').classList.remove('spin');render();
     if(CUR&&$('ov').classList.contains('show'))reopen();
@@ -732,12 +749,47 @@ function render(){
 // ---------- call queue ----------
 function queue(){
   const act=D.buyers.filter(b=>b.status==='აქტიური'), due=[];
-  act.slice().sort(byUrg).forEach(b=>{
-    const u=urg(b)[0];
-    if(u<=2)due.push({b,kind:['over','today','new'][u]});      // never called, no date: don't lose them
+  act.forEach(b=>{
+    const u=urg(b);
+    if(u[0]<=2)due.push({b,kind:['over','today','new'][u[0]],u});      // never called, no date: don't lose them
   });
+  // listing owners with a call date today or earlier (ობიექტები → მესაკუთრესთან დასარეკი), whatever the listing status
+  D.listings.forEach(o=>{
+    const n=daysFrom(o.ownerCall);
+    if(n!==null&&n<=0)due.push({o,kind:n<0?'over':'today',u:[n<0?0:1,n]});
+  });
+  const nm=q=>q.b?String(q.b.name||''):String(q.o.owner||'');
+  due.sort((x,y)=>x.u[0]-y.u[0]||x.u[1]-y.u[1]||(x.o?0:1)-(y.o?0:1)||nm(x).localeCompare(nm(y),'ka'));
   const done=act.filter(b=>b.lastContact===D.today&&!due.some(d=>d.b===b));
   return {due,done};
+}
+// calls planned for the next 7 days (owners and active buyers)
+function upcoming(){
+  const out=[];
+  D.listings.forEach(o=>{const n=daysFrom(o.ownerCall);if(n>0&&n<=7)out.push({o,n,d:o.ownerCall})});
+  D.buyers.forEach(b=>{const n=daysFrom(b.next);if(b.status==='აქტიური'&&n>0&&n<=7)out.push({b,n,d:b.next})});
+  return out.sort((x,y)=>x.n-y.n||(x.o?0:1)-(y.o?0:1));
+}
+const ROLE={owner:'<span class="role owner">მესაკუთრე</span>',buyer:'<span class="role buyer">მყიდველი</span>'};
+function oflag(o){
+  const n=daysFrom(o.ownerCall);
+  if(n===null)return '';
+  if(n<0)return '<span class="flag over">ვადაგადაცილებული '+(-n)+' დღით</span>';
+  if(n===0)return '<span class="flag today">დღეს დასარეკი</span>';
+  return '<span class="flag later">დასარეკი: '+dayD(o.ownerCall)+' · '+rel(o.ownerCall)+'</span>';
+}
+function whyBox(o){return '<div class="call-why"><span>მიზეზი</span>'+(o.ownerCallWhy?esc(o.ownerCallWhy):'მიზეზი არ წერია')+'</div>'}
+function ownerBtns(o,big){
+  return (tel(o.ownerPhone)?'<a class="btn primary'+(big?' big':'')+'" href="'+tel(o.ownerPhone)+'" data-act="T:'+esc(o.code)+'">'+IC.phone+'დარეკვა <span class="ph-num">'+esc(shortPhone(o.ownerPhone))+'</span></a>':'')+
+    '<button class="btn'+(big?' big':'')+'" data-act="R:'+esc(o.code)+'">'+IC.check+'დავრეკე</button>';
+}
+function ownerCard(q){
+  const o=q.o;
+  return '<article class="call k-'+q.kind+'"><div class="call-top"><span class="call-tags">'+ROLE.owner+oflag(o)+'</span></div>'+
+    '<button class="call-name" data-act="L:'+esc(o.code)+'">'+esc(o.owner||'მესაკუთრე')+IC.right+'</button>'+
+    '<div class="call-obj">'+esc(o.title||o.type||o.code)+'</div>'+whyBox(o)+
+    '<div class="offer">'+miniListing(o)+'</div>'+
+    '<div class="call-btns">'+ownerBtns(o,true)+'</div></article>';
 }
 function flag(b){
   const n=daysFrom(b.next);
@@ -763,13 +815,14 @@ function callBtns(b,big){
     '<button class="btn'+(big?' big':'')+'" data-act="R:'+esc(b.code)+'">'+IC.check+'დავრეკე</button>';
 }
 function callCard(q){
+  if(q.o)return ownerCard(q);
   const b=q.b, ms=matchesFor(b);
   const offer=ms.length
     ? '<div class="offer"><div class="offer-h">შესთავაზეთ'+(ms.length>2?' · '+ms.length+' ობიექტი':'')+'</div>'+
       ms.slice(0,2).map(m=>miniListing(L(m.listing),chkChips(own(m)))).join('')+
       (ms.length>2?'<button class="link" data-act="B:'+esc(b.code)+'">ყველა '+ms.length+' ობიექტი</button>':'')+'</div>'
     : '<div class="offer-none">შესაფერისი აქტიური ობიექტი ჯერ არ არის.</div>';
-  return '<article class="call k-'+q.kind+'"><div class="call-top">'+flag(b)+(b.lastContact?'<span class="last">'+lastLine(b)+'</span>':'')+'</div>'+
+  return '<article class="call k-'+q.kind+'"><div class="call-top"><span class="call-tags">'+ROLE.buyer+flag(b)+'</span>'+(b.lastContact?'<span class="last">'+lastLine(b)+'</span>':'')+'</div>'+
     '<button class="call-name" data-act="B:'+esc(b.code)+'">'+esc(b.name||'უსახელო')+IC.right+'</button>'+
     '<div class="call-wants">'+esc(wants(b))+'</div>'+reqLine(b)+offer+
     '<div class="call-btns">'+callBtns(b,true)+'</div></article>';
@@ -781,9 +834,9 @@ function vToday(){
   const c={over:0,today:0,new:0};due.forEach(q=>c[q.kind]++);
   const total=due.length+done.length;
   const newL=D.listings.filter(l=>l.added&&daysFrom(l.added)>=-7&&l.status==='აქტიური').sort((a,b)=>a.added<b.added?1:-1);
-  const inQ=new Set(due.map(q=>q.b.code));
+  const inQ=new Set(due.filter(q=>q.b).map(q=>q.b.code)), nOwn=due.filter(q=>q.o).length, up=upcoming();
   const newB=D.buyers.filter(b=>b.status==='აქტიური'&&b.added&&daysFrom(b.added)>=-7&&!inQ.has(b.code));
-  const sub=[c.over?'<span><i class="dot over"></i>'+c.over+' ვადაგადაცილებული</span>':'',c.today?'<span><i class="dot today"></i>'+c.today+' დღევანდელი</span>':'',
+  const sub=[nOwn?'<span><i class="dot owner"></i>'+nOwn+' მესაკუთრე</span>':'',c.over?'<span><i class="dot over"></i>'+c.over+' ვადაგადაცილებული</span>':'',c.today?'<span><i class="dot today"></i>'+c.today+' დღევანდელი</span>':'',
     c.new?'<span><i class="dot new"></i>'+c.new+' ახალი მყიდველი</span>':'',done.length?'<span><i class="dot done"></i>'+done.length+' უკვე დარეკილი</span>':''].join('');
   const head=due.length?'<h1>დღეს <b>'+due.length+'</b> ზარი გაქვთ</h1>'
     :(done.length?'<h1>დღევანდელი ზარები შესრულებულია</h1>':'<h1>დღეს დასარეკი არავინ არის</h1>');
@@ -793,6 +846,10 @@ function vToday(){
     due.map(callCard).join('')+
     (done.length?'<div class="block" style="margin-top:28px"><div class="sec-h"><h2>დღეს დარეკილი</h2><span class="pill">'+done.length+'</span></div><div class="panel">'+
       done.map(b=>'<button class="done-row" data-act="B:'+esc(b.code)+'"><b>'+esc(b.name||'უსახელო')+'</b><span class="r">'+[esc(b.lastResult||''),b.next?'შემდეგი '+shortD(b.next):''].filter(Boolean).join(' · ')+'</span></button>').join('')+'</div></div>':'')+
+    (up.length?'<div class="block" style="margin-top:28px"><div class="sec-h"><h2>უახლოესი 7 დღე</h2><span class="pill">'+up.length+'</span></div><div class="panel">'+
+      up.map(x=>x.o
+        ?'<button class="done-row up" data-act="L:'+esc(x.o.code)+'"><span class="up-l">'+ROLE.owner+'<b>'+esc(x.o.owner||'მესაკუთრე')+'</b></span><span class="r">'+dayD(x.d)+(x.o.ownerCallWhy?' · '+esc(x.o.ownerCallWhy):'')+'</span></button>'
+        :'<button class="done-row up" data-act="B:'+esc(x.b.code)+'"><span class="up-l">'+ROLE.buyer+'<b>'+esc(x.b.name||'უსახელო')+'</b></span><span class="r">'+dayD(x.d)+'</span></button>').join('')+'</div></div>':'')+
   '</div><div>';
   const actL=D.listings.filter(l=>l.status==='აქტიური').length, actB=D.buyers.filter(b=>b.status==='აქტიური').length;
   h+='<div class="stats"><button class="stat" data-act="V:listings"><b>'+actL+'</b>აქტიური ობიექტი</button>'+
@@ -1116,8 +1173,10 @@ function openListing(code,noPush){
     '<div class="d-price">'+priceHtml(l)+'</div>'+(internal?'<div class="d-int">'+internal+'</div>':'')+
     '<div class="keyfacts">'+kf.map(x=>'<div><b>'+esc(x[0])+'</b><span>'+x[1]+'</span></div>').join('')+'</div>'+
     locationHtml(l)+
-    (l.owner||l.ownerPhone?'<div class="box"><h3>მესაკუთრე</h3><div class="who">'+esc(l.owner||'—')+'</div>'+
-      (tel(l.ownerPhone)?'<a class="btn primary wide" href="'+tel(l.ownerPhone)+'">'+IC.phone+'<span class="cl2"><b>მესაკუთრეს დარეკვა</b><span>'+esc(l.ownerPhone)+'</span></span></a>':'')+'</div>':'')+
+    (l.owner||l.ownerPhone||l.ownerCall?'<div class="box"><h3>მესაკუთრე</h3><div class="who">'+esc(l.owner||'—')+'</div>'+
+      (l.ownerCall?'<div class="ocall">'+oflag(l)+whyBox(l)+'</div>':'')+
+      (tel(l.ownerPhone)?'<a class="btn primary wide" href="'+tel(l.ownerPhone)+'"'+(l.ownerCall?' data-act="T:'+esc(l.code)+'"':'')+'>'+IC.phone+'<span class="cl2"><b>მესაკუთრეს დარეკვა</b><span>'+esc(l.ownerPhone)+'</span></span></a>':'')+
+      (l.ownerCall?'<button class="btn wide ocall-btn" data-act="R:'+esc(l.code)+'">'+IC.check+'დავრეკე</button>':'')+'</div>':'')+
     '<div class="cpy">'+(l.isPublic
       ?'<button class="btn wide" data-act="C:'+esc(l.code)+'">'+IC.share+'კლიენტისთვის ტექსტი</button>'
       :'<button class="btn wide" disabled aria-disabled="true">'+IC.share+'კლიენტისთვის ტექსტი</button><div class="pubnote">'+pubMsg()+'</div>')+'</div>';
@@ -1231,12 +1290,14 @@ try{HIST.setChangeHandler(()=>{
 
 // ---------- call result ----------
 function askCall(code,auto){
-  const b=B(code);if(!b||SAVING)return;ASK=code;PENDING=null;
-  const rs=results();
-  $('sheet').innerHTML='<div class="ey">'+(auto?'ზარი დასრულდა?':'დავრეკე')+'</div><h3>ზარის შედეგი — '+esc(b.name||b.code)+'</h3><div class="sw">'+esc(wants(b))+'</div>'+
+  const own=isOwnerCode(code),b=own?L(code):B(code);if(!b||SAVING)return;ASK=code;PENDING=null;
+  const rs=results(own);
+  const who=own?esc(b.owner||'მესაკუთრე'):esc(b.name||b.code);
+  const sw=own?ROLE.owner+' '+esc(b.title||b.code)+(b.ownerCallWhy?'<br>მიზეზი: '+esc(b.ownerCallWhy):''):esc(wants(b));
+  $('sheet').innerHTML='<div class="ey">'+(auto?'ზარი დასრულდა?':'დავრეკე')+'</div><h3>ზარის შედეგი — '+who+'</h3><div class="sw">'+sw+'</div>'+
     '<div class="opts">'+rs.map((r,i)=>{const nx=r.days!=null?addDays(D.today,r.days):'';
       return '<button class="opt" data-act="S:'+i+'"><span class="l">'+esc(r.label)+'</span>'+
-        (nx?'<span class="s">შემდეგი ზარი: '+dayD(nx)+' ('+rel(nx)+')</span>':'')+'</button>'}).join('')+'</div>'+
+        (nx?'<span class="s">შემდეგი ზარი: '+dayD(nx)+' ('+rel(nx)+')</span>':(own?'<span class="s">ზარი სიიდან მოიხსნება</span>':''))+'</button>'}).join('')+'</div>'+
     '<div class="sheet-err" id="sheetErr"></div><button class="link cancel" data-act="MX:">გაუქმება — არაფერი შეინახება</button>';
   openModal();
 }
@@ -1250,16 +1311,17 @@ function closeModal(noHist){   // noHist: the history entry is already gone (bac
   if(MODAL_H){MODAL_H=false;if(!noHist){SKIP++;try{HIST.go(-1)}catch(e){SKIP--}}}
 }
 function saveCall(i,btn){
-  const code=ASK,r=results()[i];if(!code||!r)return;
+  const code=ASK,own=isOwnerCode(code),r=results(own)[i];if(!code||!r)return;
   const opts=document.querySelectorAll('#sheet .opt');opts.forEach(x=>x.disabled=true);
   const lab=btn.querySelector('.l');lab.textContent='ინახება…';$('sheetErr').style.display='none';
   const cx=document.querySelector('#sheet .cancel');cx.style.visibility='hidden';SAVING=true;
   server().withSuccessHandler(res=>{
     SAVING=false;
-    const v={lastContact:res.lastContact,lastResult:res.lastResult,next:res.next};
+    const v=own?{ownerCall:res.ownerCall,ownerCallWhy:res.ownerCallWhy}:{lastContact:res.lastContact,lastResult:res.lastResult,next:res.next};
     PATCH[code]={t:Date.now(),v};
-    const b=B(code);if(b)Object.assign(b,v);
-    closeModal();toast('შენახულია: '+(b.name||code)+'. შემდეგი ზარი: '+dayD(res.next)+'.');
+    const b=own?L(code):B(code);if(b)Object.assign(b,v);
+    const nm=(own?b&&b.owner:b&&b.name)||code, nx=own?res.ownerCall:res.next;
+    closeModal();toast('შენახულია: '+String(nm).replace(/\.$/,'')+'. '+(nx?'შემდეგი ზარი: '+dayD(nx)+'.':'ზარი შესრულდა.'));
     render();
     if(CUR&&$('ov').classList.contains('show'))reopen();
   }).withFailureHandler(()=>{
@@ -1381,7 +1443,7 @@ document.addEventListener('visibilitychange',()=>{
 // ---------- app version: reload itself when a newer copy is published ----------
 // A phone (above all an installed iPhone app) keeps the open page for days, and the refresh button reloads only
 // data. scripts/publish-web.sh stamps APP_VERSION in the published copy and writes version.json beside it.
-const APP_VERSION = 'd88e86bff8';
+const APP_VERSION = 'fb369856f6';
 const RELOAD_TRY = 'shenisakhli.reloadTry';
 function checkVersion(){
   if(APP_VERSION==='dev')return;   // local preview
