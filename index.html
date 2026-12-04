@@ -1010,7 +1010,8 @@ const DOCS = [
 const LINKS = [
   {t: 'Facebook', s: '„შენი სახლი" — Facebook-ის გვერდი', u: 'https://www.facebook.com/profile.php?id=61596727432713', ic: 'fb', share: true},
   {t: 'Instagram', s: 'nugzar_kavtaradze', u: 'https://www.instagram.com/nugzar_kavtaradze/', ic: 'ig', share: true},
-  {t: 'მყიდველის კითხვარი', s: 'გაუგზავნეთ მყიდველს — პასუხი ავტომატურად ჩაიწერება', u: 'https://forms.gle/B9WFaPN2fHLisHcN8', ic: 'form', share: true},
+  {t: 'მყიდველის კითხვარი', s: 'გაუგზავნეთ მყიდველს — პასუხი ავტომატურად ჩაიწერება', u: 'https://irakli-research.github.io/shenisakhli-app/buy.html', ic: 'form', share: true},
+  {t: 'გამყიდველის კითხვარი', s: 'გაუგზავნეთ მესაკუთრეს — ობიექტი და ფოტოები ავტომატურად ჩაიწერება', u: 'https://irakli-research.github.io/shenisakhli-app/sell.html', ic: 'form', share: true},
   {t: 'myhome.ge — ჩემი განცხადებები', s: 'იხსნება თქვენი ანგარიშით', u: 'https://statements.myhome.ge/ka/user-profile/my-statements', ic: 'globe'},
   {t: 'ss.ge — ჩემი განცხადებები', s: 'იხსნება თქვენი ანგარიშით', u: 'https://home.ss.ge/ka/user/my-applications', ic: 'globe'},
 ];
@@ -1443,7 +1444,7 @@ document.addEventListener('visibilitychange',()=>{
 // ---------- app version: reload itself when a newer copy is published ----------
 // A phone (above all an installed iPhone app) keeps the open page for days, and the refresh button reloads only
 // data. scripts/publish-web.sh stamps APP_VERSION in the published copy and writes version.json beside it.
-const APP_VERSION = 'fb369856f6';
+const APP_VERSION = '2a6a7cdbb1';
 const RELOAD_TRY = 'shenisakhli.reloadTry';
 function checkVersion(){
   if(APP_VERSION==='dev')return;   // local preview
