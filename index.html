@@ -546,9 +546,19 @@ table.t td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 const API = 'https://script.google.com/macros/s/AKfycbx-qmSzvnMwF_kwwHIVS1bo7KuI_AF_ij7_LfQcWJXiE5cwwUU2b8aEufwmOHqwLMS0Og/exec';
 const KEY_STORE = 'shenisakhli.key';
 function keyFrom(s){const m=String(s||'').match(/(?:^|[?&]k=)([a-f0-9]{24})(?![a-f0-9])/i)||String(s||'').trim().match(/^([a-f0-9]{24})$/i);return m?m[1].toLowerCase():''}
-let KEY=(()=>{   // personal key: from the link once, then remembered on this phone (the installed app opens without it)
-  const k=keyFrom(location.search);
-  try{if(k)localStorage.setItem(KEY_STORE,k);else return localStorage.getItem(KEY_STORE)||''}catch(e){}
+// The personal key comes from the link once and is then remembered on this device, so the installed app
+// (iPhone home screen, Mac Dock / Chrome app) opens without it. It is kept twice, in localStorage and in a
+// long-lived cookie, and the browser is asked to keep this site's storage, so one cleared store doesn't log out.
+function keyCookie(){const m=document.cookie.match(/(?:^|;\s*)shk=([a-f0-9]{24})/);return m?m[1]:''}
+function saveKey(k){
+  try{localStorage.setItem(KEY_STORE,k)}catch(e){}
+  try{document.cookie='shk='+k+';path='+location.pathname.replace(/[^/]*$/,'')+';max-age=34560000;samesite=strict;secure'}catch(e){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+}
+function storedKey(){let k='';try{k=keyFrom(localStorage.getItem(KEY_STORE))}catch(e){}return k||keyCookie()}
+let KEY=(()=>{
+  const k=keyFrom(location.search)||keyFrom(location.hash.replace(/^#/,'?'))||storedKey();
+  if(k)saveKey(k);   // also refreshes both copies on every open
   return k;
 })();
 if(location.search||location.hash)history.replaceState(null,'',location.pathname);   // the key never stays in the address bar
@@ -1469,7 +1479,9 @@ $('icToday').innerHTML=IC.today;$('icList').innerHTML=IC.house;$('icBuy').innerH
 $('icBack').innerHTML=IC.back;$('icMore').innerHTML=IC.menu;$('icMoreT').innerHTML=IC.down2;
 $('refresh').innerHTML=IC.refresh;
 // ---------- personal link ----------
-function forgetKey(){KEY='';D=null;try{localStorage.removeItem(KEY_STORE)}catch(e){}askKey(true)}
+// The server refused the key: ask for a new link, but keep the stored one until a new one is entered,
+// so a one-off server hiccup never logs the device out for good.
+function forgetKey(){KEY='';D=null;askKey(true)}
 function askKey(bad){
   $('view').innerHTML='<div class="errbox keybox"><h2>პირადი ბმული</h2>'+
     '<div class="muted">'+(bad?'ეს ბმული აღარ მუშაობს. ':'')+'გახსენით დეშბორდი თქვენი პირადი ბმულით, ან ჩასვით ის აქ:</div>'+
@@ -1479,7 +1491,7 @@ function askKey(bad){
 function useKey(){
   const k=keyFrom($('keyIn').value);
   if(!k){const er=$('keyErr');er.textContent='ბმულში პირადი კოდი ვერ ვიპოვე. შეამოწმეთ და სცადეთ თავიდან.';er.style.display='block';return}
-  KEY=k;try{localStorage.setItem(KEY_STORE,k)}catch(e){}
+  KEY=k;saveKey(k);
   load();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='keyIn')useKey()});
